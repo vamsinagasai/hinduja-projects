@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# Real X-rays belong to patients. Keep them out of git.
+data/

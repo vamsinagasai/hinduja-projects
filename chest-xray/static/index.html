@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chest X-ray: clear or patchy?</title>
+<meta name="description" content="A small neural network sorts drawn chest X-rays into clear or patchy and shows where it looked. A demo, not for medical use.">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="xray.css">
+<link rel="stylesheet" href="chest.css">
+<script type="module" src="chest.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap"><nav class="bar" aria-label="Main">
+    <a class="logo" href="./" data-logo>Chest X-ray</a>
+    <div class="end"><a href="#how">How it works</a><a class="pill" href="#scores">Scores</a></div>
+  </nav></div>
+  <div class="wrap intro">
+    <div>
+      <h1>Clear lungs, or hazy patches?</h1>
+      <p>A small neural network, written from scratch, looks for COVID-like haze and shows you where it looked.</p>
+    </div>
+    <img src="art.svg" width="640" height="440" alt="">
+  </div>
+  <svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 34c180-34 330-30 520-6s340 34 520 8 280-28 400-10v38H0z"/></svg>
+</header>
+
+<main class="wrap">
+  <div class="note card" role="note">
+    <svg viewBox="0 0 26 26" fill="none" stroke="#17171c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#fff"/><path d="M13 7v7M13 18.500v.1"/></svg>
+    <p data-if-trained-on="drawings"><strong>This is a demo, not for medical use.</strong> The network learned only from pictures drawn by a computer. What it says about a real <span class="keep">X-ray</span> means nothing until it is retrained on real ones. It cannot tell you if someone has COVID-19.</p>
+    <p data-if-trained-on="folder" hidden><strong>Not for medical use.</strong> The network was retrained on a local set of pictures. Nobody has checked it for use on patients.</p>
+  </div>
+
+  <section aria-labelledby="choose">
+    <div class="choose">
+      <h2 id="choose">Pick a drawn X-ray</h2>
+      <div class="actions">
+        <button class="btn dark" type="button" data-new>Draw a new one</button>
+        <label class="btn pick">Use my own picture<input class="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp" data-file></label>
+      </div>
+    </div>
+    <ul class="tray" data-tray></ul>
+    <p class="hint soft">Your own picture can be a PNG, JPEG or WebP of up to 8 MB. It is read in memory and never saved.</p>
+
+    <div class="bench">
+      <div class="view card">
+        <div class="stage" data-stage>
+          <p data-empty>Pick a drawing above, or drop a picture here.</p>
+          <img data-picture alt="" hidden>
+          <canvas data-heat width="1" height="1" role="img" aria-label="Heatmap of where the network looked"></canvas>
+        </div>
+        <div class="heat">
+          <label for="strength">Heatmap</label>
+          <input id="strength" type="range" min="0" max="100" step="5" value="55" data-strength>
+          <output for="strength" data-percent>55%</output>
+          <p class="key"><i></i><i></i><i></i> From mattered a little to mattered a lot</p>
+        </div>
+      </div>
+
+      <div class="result card" data-result>
+        <div class="verdict">
+          <div data-mascot="think"></div>
+          <div role="status">
+            <h2 data-title>Waking up</h2>
+            <p class="soft" data-line>Fetching the drawings.</p>
+          </div>
+        </div>
+        <p class="aside bad" role="alert" data-problem hidden></p>
+        <div class="answer" data-answer hidden>
+          <p class="aside" data-own hidden>This is your own picture, not one of the drawings. Do not read anything about real lungs into the answer.</p>
+          <p class="aside" data-strange hidden>This picture does not look like the ones the network was trained on, so expect a random answer.</p>
+          <ul class="sides" data-sides></ul>
+          <div class="words" data-words></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scores" aria-labelledby="scores-title">
+    <h2 id="scores-title">How well does it do?</h2>
+    <div data-scores><p class="soft">Loading the test results.</p></div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <ol class="steps">
+      <li class="card"><h3>Draw</h3><p>Code draws chests with ribs, vessels and a heart. Half of them get soft hazy patches.</p></li>
+      <li class="card"><h3>Train</h3><p>A network with four blocks and about 530,000 numbers learns from the drawings, starting from nothing.</p></li>
+      <li class="card"><h3>Decide</h3><p>The network gives one chance of patches. At 50% or more, the answer is patches.</p></li>
+      <li class="card"><h3>Explain</h3><p>Grad-CAM traces the chance back to the places that pushed it up. A surely clear lung stays unlit.</p></li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

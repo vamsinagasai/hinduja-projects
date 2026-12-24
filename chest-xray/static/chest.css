@@ -1,0 +1,13 @@
+/* The two possible answers side by side. The chosen one gets colour and a face. */
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.sides li{display:grid;justify-items:center;gap:2px;padding:16px 10px 14px;border:1.5px solid #b9b9c6;border-radius:8px;color:var(--soft);text-align:center}
+.sides svg{width:84px;height:72px;margin-bottom:6px;stroke:#8a8a96}
+.sides .face{display:none}
+.sides strong{font-size:1.15rem;font-weight:500}
+.sides [aria-current]{border-color:var(--ink);background:var(--mint);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.sides [aria-current].patches{background:var(--pink)}
+.sides [aria-current] svg{stroke:var(--ink)}
+.sides [aria-current] strong{font-weight:600}
+.sides [aria-current] .lung{fill:#fff}
+.sides [aria-current] .haze{fill:#ffc4de}
+.sides [aria-current] .face{display:inline}

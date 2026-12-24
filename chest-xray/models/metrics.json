@@ -1,0 +1,26 @@
+{
+  "trained_on": "drawings",
+  "pictures": {
+    "train": 4000,
+    "val": 800,
+    "test": 1000
+  },
+  "epochs": 10,
+  "seed": 7,
+  "test": {
+    "accuracy": 0.956,
+    "patches_found": 0.92,
+    "clear_left_alone": 0.992,
+    "confusion_matrix": [
+      [
+        496,
+        4
+      ],
+      [
+        40,
+        460
+      ]
+    ]
+  },
+  "test_pictures_flagged_unfamiliar": 0
+}

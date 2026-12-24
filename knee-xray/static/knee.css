@@ -1,0 +1,9 @@
+/* The five stacked levels, worst on top, like the drawing at the top of the page. */
+.levels{display:grid;gap:6px;margin-top:20px}
+.levels li{display:grid;grid-template-columns:34px 1fr auto auto;align-items:center;gap:10px;min-height:42px;padding:5px 14px;margin-right:28px;border:1.5px solid #b9b9c6;border-radius:8px;background:#fff;color:var(--soft)}
+.levels strong{font-size:1.15rem;font-weight:600}
+.levels svg{width:44px;height:24px}
+.levels .chance{min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}
+.levels [aria-current]{margin:0 0 0 14px;min-height:50px;border-color:var(--ink);background:var(--tone);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.levels li:nth-child(1){--tone:#ff9ec9}.levels li:nth-child(2){--tone:#ffc9a8}.levels li:nth-child(3){--tone:var(--sun)}.levels li:nth-child(4){--tone:var(--sky)}.levels li:nth-child(5){--tone:var(--mint)}
+@media(max-width:560px){.levels li{grid-template-columns:16px 1fr auto auto;gap:8px;padding-inline:12px;margin-right:14px}}
