@@ -1,0 +1,138 @@
+/* PlaceShare. Colours, buttons, the menu and Lappy come from brand.css. */
+
+.skip{position:absolute;left:16px;top:-60px;z-index:2;padding:10px 16px;background:#fff;border:var(--line);border-radius:8px}
+.skip:focus{top:12px}
+[tabindex="-1"]:focus-visible{outline:none}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend,.times label{padding:0;font-weight:500}
+.bar{width:min(1120px,100% - 32px);justify-content:space-between}
+.bar .end>[aria-current=page]{background:var(--lav)}
+.hero .wave{margin-block:22px -2px}
+.hero-text{padding-top:clamp(24px,4vw,44px)}
+.hero-text>p{margin-top:12px;max-width:36em}
+.foot{padding-block:48px 32px;font-size:.95rem}
+.link{padding:4px 0;border:0;background:none;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.link:hover{text-decoration-thickness:3px}
+
+/* radio cards: the input is there for the keyboard, .face is what you see */
+#spaces input,#days input{position:absolute;opacity:0;pointer-events:none}
+.space,.day{position:relative;display:block;cursor:pointer}
+.face{display:flex;background:#fff;border:var(--line);border-radius:12px}
+.space:hover .face,.day:hover .face{background:#f3f2ff}
+input:checked+.face{box-shadow:inset 0 0 0 2.5px var(--ink)}
+input:focus-visible+.face{outline:3px solid var(--violet);outline-offset:3px}
+
+.spaces{margin-top:28px}
+#spaces{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.space .face{align-items:center;gap:16px;height:100%;padding:14px 18px}
+.space svg{width:96px;flex:none}
+.space .face>span>*{display:block;line-height:1.35}
+.space strong{font-size:1.2rem;font-weight:500}
+.space input:checked+.face{background:var(--sun)}
+
+.pickers{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-top:20px}
+.days legend{margin-bottom:8px}
+#days{display:grid;grid-template-columns:repeat(14,1fr);gap:6px}
+.day .face{flex-direction:column;align-items:center;padding:6px 0;border-radius:8px;font-size:.875rem;line-height:1.25}
+.day strong{font-size:1.2rem;font-weight:500}
+.day input:checked+.face{background:var(--sun)}
+.times{display:flex;gap:12px}
+.times label{display:block;margin-bottom:8px}
+select,.field input{width:100%;min-height:46px;padding:8px 12px;background:#fff;border:var(--line);border-radius:8px}
+select{appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2317171c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.500l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 13px center}
+select:disabled{opacity:.5}
+.times select{min-width:112px}
+
+.booking{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:24px;align-items:start;margin-top:24px}
+.plan{position:relative;aspect-ratio:720/520;overflow:hidden}
+.room{position:absolute;inset:0;width:100%;height:100%}
+.plan-note{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:16px;text-align:center;background:var(--sky)}
+.desk{position:absolute;width:15.556%;aspect-ratio:112/84;translate:-50% -50%;padding:0;border:0;background:none;border-radius:8px}
+.desk svg{display:block;width:100%;overflow:visible}
+.desk span{position:absolute;inset:58% 0 0;display:grid;place-items:center;font-size:clamp(.75rem,1.5vw,1.125rem);font-weight:600;line-height:1}
+.desk:hover{background:rgb(91 75 224/.14)}
+.desk[aria-pressed=true]{background:var(--lav);box-shadow:0 0 0 3px var(--violet)}
+.desk:focus-visible{outline-offset:5px}
+.desk:disabled{cursor:not-allowed}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend svg{width:46px}
+
+.lappy{display:flex;align-items:center;gap:20px}
+.mascot{width:104px;flex:none}
+.bubble{position:relative;padding:10px 14px;background:#fff;border:var(--line);border-radius:12px}
+.bubble::before{content:"";position:absolute;left:-8px;top:50%;width:13px;height:13px;background:#fff;border:var(--line);border-width:0 0 1.5px 1.5px;rotate:45deg;translate:0 -50%}
+.panel{overflow:hidden}
+.panel .lappy{min-height:156px;padding:14px 18px;background:var(--sky);border-bottom:var(--line)}
+#choice{padding:20px}
+#choice>*+*{margin-top:10px}
+#choice>.btn{width:100%;margin-top:18px}
+#choice:empty{display:none}
+.panel:has(#choice:empty) .lappy{border-bottom:0}
+
+.strip{padding-top:4px}
+.cells{display:flex;border:var(--line);border-radius:6px;overflow:hidden}
+.cells span{flex:1;height:30px;border-left:var(--line)}
+.cells span:first-child{border-left:0}
+.cells .free{background:var(--mint)}
+.cells .taken{background:#8f8e9c}
+.cells .yours{background:var(--sun)}
+.cells .past{background:#ecebf2}
+.cells .picked{box-shadow:inset 0 -9px 0 var(--violet)}
+.ends{display:flex;justify-content:space-between;margin-top:4px;font-size:.9rem}
+
+.ticket{position:relative;display:flex;background:#fff;border:var(--line);border-radius:12px;text-align:left}
+.ticket::before,.ticket::after{content:"";position:absolute;left:92px;width:18px;height:9px;background:#fff;border:var(--line)}
+.ticket::before{top:-1.5px;border-top-color:#fff;border-radius:0 0 9px 9px}
+.ticket::after{bottom:-1.5px;border-bottom-color:#fff;border-radius:9px 9px 0 0}
+.stub{display:grid;place-content:center;justify-items:center;width:101px;flex:none;background:var(--sun);border-right:2px dashed var(--ink);border-radius:10px 0 0 10px;line-height:1.2}
+.stub strong{font-size:2.4rem;font-weight:500;line-height:1.05}
+.ticket-body{padding:18px 18px 18px 24px}
+.ticket-body>*+*{margin-top:8px}
+.code strong{font-size:1.35rem;font-weight:600;letter-spacing:.08em}
+
+#bookings{padding-top:32px}
+[data-view=bookings] .lappy{margin-top:12px}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+#bookings h2{margin:44px 0 8px}
+.earlier li{display:grid;grid-template-columns:1fr 1.4fr 96px;gap:4px 20px;align-items:center;padding:12px 0;border-top:var(--line)}
+.earlier strong{font-weight:500}
+.tag{justify-self:end;padding:2px 12px;background:var(--mint);border:var(--line);border-radius:20px;font-size:.95rem}
+.tag.cancelled{background:var(--pink)}
+
+dialog{width:min(440px,100% - 32px);max-height:calc(100dvh - 32px);padding:28px;color:inherit;background:#fff;overflow:auto}
+dialog::backdrop{background:rgb(23 23 28/.55)}
+dialog h2+p{margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.field{margin-top:16px}
+.field label{display:block;margin-bottom:6px;font-weight:500}
+.field input[aria-invalid=true]{border-color:#b3123c;box-shadow:inset 0 0 0 1px #b3123c}
+.hint{margin-top:4px;font-size:.95rem;color:var(--soft)}
+.field-error,.form-error{margin-top:6px;color:#b3123c;font-weight:500}
+.field-error:empty,.form-error:empty{display:none}
+.switch{margin-top:20px}
+#ticket-dialog{border:var(--line);border-radius:12px;text-align:center}
+#ticket-dialog .mascot{width:128px;margin:0 auto 8px}
+#ticket-dialog .ticket{margin-top:20px}
+#ticket-dialog .actions{justify-content:center}
+
+@media(min-width:1081px){.times select{height:73px;font-size:1.2rem}}
+@media(max-width:1080px){
+.pickers{grid-template-columns:1fr}
+.booking{grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+.space .face{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media(max-width:900px){.booking{grid-template-columns:1fr}}
+@media(max-width:640px){
+#spaces{grid-template-columns:1fr;gap:10px}
+.space .face{flex-direction:row;align-items:center;padding:10px 14px}
+.space svg{width:76px}
+#days{grid-template-columns:repeat(7,1fr)}
+.times>*{flex:1}.times select{min-width:0}
+.mascot{width:84px}
+.panel .lappy{min-height:128px}
+.earlier li{grid-template-columns:1fr auto}.earlier li span:nth-child(2){grid-row:2}.earlier .tag{grid-row:1/span 2;grid-column:2}
+dialog{padding:22px}
+}
+@media(max-width:400px){.bar .end>:is(a,button){padding-inline:10px;white-space:nowrap}.bar .end{gap:2px}.bar .logo svg{display:none}.actions .btn{flex:1 1 100%}}
+@media(max-width:350px){.bar{padding-left:14px;gap:2px}.bar .logo{font-size:1rem}.bar .end>:is(a,button){padding-inline:9px;font-size:1rem}}

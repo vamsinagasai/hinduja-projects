@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'">
+<title>PlaceShare: book a desk in a shared space</title>
+<meta name="description" content="Look at the floor plan, choose a free desk and book it for a few hours.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/brand.css">
+<link rel="stylesheet" href="assets/app.css">
+<script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+
+<header class="hero">
+  <nav class="bar" aria-label="Main">
+    <a class="logo" href="#/" data-logo>PlaceShare</a>
+    <div class="end">
+      <a href="#/bookings">Bookings</a>
+      <button type="button" class="pill" id="account-button">Sign in</button>
+    </div>
+  </nav>
+
+  <div class="wrap hero-text" data-view="book">
+    <h1 tabindex="-1">Pick a desk for a few hours</h1>
+    <p>Three small shared spaces. Look at the plan, choose a free desk, and it is yours for the time you need.</p>
+    <fieldset class="spaces">
+      <legend class="visually-hidden">Space</legend>
+      <div id="spaces"></div>
+    </fieldset>
+  </div>
+
+  <div class="wrap hero-text" data-view="bookings" hidden>
+    <h1 tabindex="-1">Your bookings</h1>
+    <div class="lappy" id="bookings-lappy"></div>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 40c180-44 380-44 620-14s480 40 820-12v50H0z"/></svg>
+</header>
+
+<main id="content" tabindex="-1">
+  <div class="wrap" data-view="book">
+    <div class="pickers">
+      <fieldset class="days">
+        <legend>Day</legend>
+        <div id="days"></div>
+      </fieldset>
+      <div class="times">
+        <div><label for="start">From</label><select id="start"></select></div>
+        <div><label for="end">To</label><select id="end"></select></div>
+      </div>
+    </div>
+
+    <div class="booking">
+      <div>
+        <div class="plan card" id="plan"></div>
+        <ul class="legend" aria-label="What the desks look like" id="legend"></ul>
+      </div>
+      <section class="panel card" aria-label="Your choice">
+        <div class="lappy" id="panel-lappy"></div>
+        <div id="choice"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap" data-view="bookings" id="bookings" hidden></div>
+</main>
+
+<footer class="wrap foot soft">A practice project. The spaces and the other bookings are made up.</footer>
+
+<dialog id="account-dialog" class="card" aria-labelledby="account-title">
+  <form novalidate>
+    <h2 id="account-title"></h2>
+    <p class="soft" id="account-reason"></p>
+    <p class="form-error" id="account-error" role="alert"></p>
+    <div class="field" data-field="name">
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" maxlength="60" aria-describedby="name-error">
+      <p class="field-error" id="name-error"></p>
+    </div>
+    <div class="field" data-field="email">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-error">
+      <p class="field-error" id="email-error"></p>
+    </div>
+    <div class="field" data-field="password">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" aria-describedby="password-hint password-error">
+      <p class="hint" id="password-hint">8 characters or more</p>
+      <p class="field-error" id="password-error"></p>
+    </div>
+    <div class="actions">
+      <button class="btn dark" id="account-submit"></button>
+      <button type="button" class="btn" data-close>Not now</button>
+    </div>
+    <p class="switch"><span id="switch-text"></span> <button type="button" class="link" id="switch-mode"></button></p>
+  </form>
+</dialog>
+
+<dialog id="ticket-dialog" aria-labelledby="ticket-title"></dialog>
+<dialog id="cancel-dialog" class="card" aria-labelledby="cancel-title"></dialog>
+
+<noscript><p class="wrap">PlaceShare needs JavaScript to draw the floor plan.</p></noscript>
+</body>
+</html>
