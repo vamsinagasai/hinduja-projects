@@ -11,7 +11,7 @@ The apps' own pages and scripts are copied unchanged. One extra script sends the
 - **PlaceShare** runs its real PHP files and SQLite database on PHP compiled to WebAssembly. The database is kept in the visitor's browser, so each person has their own copy.
 - **The X-ray apps** run the same trained networks, converted to ONNX. The Python steps around them (reading, resizing and checking a picture) are written again in JavaScript, in `src/pictures.js`.
 
-`export_xray.py` compares 120 drawings per app and stops if a chance or heatmap value differs from the PyTorch version by 0.01 or more.
+The big weights are stored as 8 bit numbers to halve the download. `export_xray.py` compares 120 drawings per app with the PyTorch version. It stops if any answer changes, or if a chance or heatmap value moves by 0.05 or more.
 
 ## Build it
 
@@ -30,7 +30,7 @@ Open http://127.0.0.1:8000/placeshare/, `/knee-xray/` or `/chest-xray/`.
 
 ## Limits
 
-- The first visit downloads about 8 MB for PlaceShare, 24 MB for the knee app and 5 MB for the chest app.
+- The first visit downloads about 8 MB for PlaceShare, 15 MB for the knee app and 5 MB for the chest app. Browsers keep it for later visits.
 - PlaceShare visitors cannot see each other's bookings. Two people racing for one desk is covered by its own tests, on a real server setup.
 - "Draw a new one" picks from 120 ready drawings. The Python apps draw them on request.
 - PHP comes from [WordPress Playground](https://github.com/WordPress/wordpress-playground) (GPL 2.0 or later) and the network runtime is [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT). Both are downloaded by npm and are not part of this repository.

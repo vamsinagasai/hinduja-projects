@@ -19,8 +19,8 @@ async function start() {
     postMessage({ progress: parts[0] + parts[1] });
   };
   const [runtime, model, numbers] = await Promise.all([
-    download(here('browser/ort.wasm.gz'), track(0, 0.3)),
-    download(here('browser/model.onnx.gz'), track(1, 0.7)),
+    download(here(`browser/ort.wasm.gz?${VERSION}`), track(0, 0.3)),
+    download(here(`browser/model.onnx.gz?${VERSION}`), track(1, 0.7)),
     fetch(here('browser/familiar.bin')).then((response) => response.arrayBuffer()),
   ]);
   ort.env.wasm.wasmBinary = runtime;

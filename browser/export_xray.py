@@ -24,6 +24,7 @@ from chest_xray import model as chest, phantoms as chests, predict as chest_pred
 from knee_xray import models as knee, phantoms as knees, predict as knee_predict  # noqa: E402
 
 DRAWINGS = 120
+LIMIT = 0.05  # the most any chance or heatmap value may move, on a scale from 0 to 1
 
 
 def heat(maps, weights):
@@ -69,20 +70,26 @@ class Chest(nn.Module):
         return self.net.from_maps(maps).sigmoid(), heat(maps, self.net.score.weight)
 
 
-def halve(path):
-    """Store weights in half precision, as the original files do, and widen them when loading."""
+def shrink(path):
+    """Store big weights as 8 bit whole numbers, with one scale per filter, and widen them when loading.
+
+    This halves the download again compared with the half precision originals.
+    """
     model = onnx.load(path)
-    casts = []
+    widen, extra = [], []
     for tensor in model.graph.initializer:
-        if tensor.data_type != TensorProto.FLOAT or np.prod(tensor.dims) < 64:
+        if tensor.data_type != TensorProto.FLOAT or len(tensor.dims) < 2 or np.prod(tensor.dims) < 1024:
             continue
-        name = tensor.name
-        small = numpy_helper.from_array(numpy_helper.to_array(tensor).astype(np.float16), f"{name}_half")
-        tensor.CopyFrom(small)
-        casts.append(helper.make_node("Cast", [f"{name}_half"], [name], to=TensorProto.FLOAT))
+        name, values = tensor.name, numpy_helper.to_array(tensor)
+        scale = np.abs(values).reshape(len(values), -1).max(axis=1).clip(1e-12) / 127
+        small = np.round(values / scale.reshape(-1, *[1] * (values.ndim - 1))).astype(np.int8)
+        tensor.CopyFrom(numpy_helper.from_array(small, f"{name}_small"))
+        extra.append(numpy_helper.from_array(scale.astype(np.float32), f"{name}_scale"))
+        widen.append(helper.make_node("DequantizeLinear", [f"{name}_small", f"{name}_scale"], [name], axis=0))
+    model.graph.initializer.extend(extra)
     nodes = list(model.graph.node)
     del model.graph.node[:]
-    model.graph.node.extend(casts + nodes)
+    model.graph.node.extend(widen + nodes)
     onnx.checker.check_model(model)
     onnx.save(model, path)
 
@@ -95,13 +102,13 @@ def export(name, module, size, reader, draw, label, answers):
     with torch.no_grad():
         torch.onnx.export(module, (torch.zeros(1, 1, size, size),), file, input_names=["picture"],
                           output_names=["chances", "heat"], opset_version=17, dynamo=False)
-    halve(file)
+    shrink(file)
 
     familiar = reader.familiar
     numbers = np.concatenate([familiar.mean.ravel(), familiar.patterns.ravel()]).astype("<f4")
     (out / "familiar.bin").write_bytes(numbers.tobytes())
     session = onnxruntime.InferenceSession(file)
-    labels, expected, worst = [], [], 0.0
+    labels, expected, worst, changed = [], [], 0.0, 0
     for number in range(DRAWINGS):
         image, drawn_as = draw("app", number)
         png = io.BytesIO()
@@ -113,12 +120,18 @@ def export(name, module, size, reader, draw, label, answers):
         chances, heats = session.run(None, {"picture": picture[None, None].astype(np.float32)})
         mine, theirs = answers(chances, heats, right)
         worst = max(worst, float(np.abs(mine - theirs).max()))
+        changed += answer(chances) != right.get("grade", right.get("result"))
         if number < 20:
             expected.append(right)
-    assert worst < 0.01, f"{name}: the converted network differs by {worst}"
+    print(f"{name}: {changed} answers changed, largest difference {worst:.4f}, model {Path(file).stat().st_size / 1e6:.1f} MB")
+    assert not changed and worst < LIMIT, f"{name}: the converted network is too different"
     (out / "about.json").write_text(json.dumps({"size": size, "limit": familiar.limit, "drawnAs": labels}))
     (out / "expected.json").write_text(json.dumps(expected))
-    print(f"{name}: largest difference {worst:.4f}, model {Path(file).stat().st_size / 1e6:.1f} MB")
+
+
+def answer(chances):
+    """The grade for a knee, or the class for a chest."""
+    return int(chances.mean(0).argmax()) if chances.ndim == 2 else chests.CLASSES[int(chances[0] >= 0.5)]
 
 
 def reader_square(image, size):

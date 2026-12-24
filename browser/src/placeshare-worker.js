@@ -27,7 +27,7 @@ let php;
 
 async function start() {
   const [wasm, files, saved] = await Promise.all([
-    download(new URL('./php.wasm.gz', import.meta.url), (progress) => postMessage({ progress })),
+    download(new URL(`./php.wasm.gz?${VERSION}`, import.meta.url), (progress) => postMessage({ progress })),
     fetch(new URL('./app.json', import.meta.url)).then((response) => response.json()),
     load().catch(() => null), // private windows may refuse storage; the app still works
   ]);
