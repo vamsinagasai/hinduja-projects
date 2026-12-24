@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themes, Doodle Kit</title>
+<meta name="description" content="Change the Doodle Kit colours and see the contrast ratios live.">
+<link rel="icon" href="docs-assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="docs-assets/brand.css">
+<link rel="stylesheet" href="doodle-kit.css">
+<link rel="stylesheet" href="docs-assets/docs.css">
+<script src="docs-assets/theme-early.js"></script>
+<script type="module" src="docs-assets/docs.js"></script>
+<script type="module" src="docs-assets/themes-page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero small">
+<nav class="bar" aria-label="Main">
+  <a class="logo" href="index.html"><img src="docs-assets/logo.svg" alt="Doodle Kit"><span aria-hidden="true">Doodle Kit</span></a>
+  <div class="end"><a href="components.html">Components</a><a href="themes.html" aria-current="page">Themes</a><a href="example.html" class="pill">Example</a></div>
+</nav>
+<div class="wrap hero-in">
+  <h1>Themes</h1>
+  <p class="lead">Five pastel themes, or your own. The contrast is measured while you change it.</p>
+</div>
+<svg class="wave" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M-9 34h9c120-34 240-34 380-8s260 34 420 6 260-30 400 2h9v32H-9z" fill="var(--dk-paper)"/><path d="M0 34c120-34 240-34 380-8s260 34 420 6 260-30 400 2" fill="none" stroke="var(--dk-ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+</header>
+<main id="main" tabindex="-1">
+<section class="wrap" aria-labelledby="pick">
+  <h2 id="pick">Pick a theme, then change it</h2>
+  <p>Your choice is kept on this device and used on every page here.</p>
+  <div class="settings" style="margin-block-start: 20px" data-settings></div>
+  <div class="studio">
+    <div>
+      <h3>Colours</h3>
+      <div class="tokens">
+        <label><input type="color" data-token="--dk-ink"><span>Text and outlines</span><output></output></label>
+        <label><input type="color" data-token="--dk-soft"><span>Quiet text</span><output></output></label>
+        <label><input type="color" data-token="--dk-paper"><span>Surfaces</span><output></output></label>
+        <label><input type="color" data-token="--dk-fill"><span>Selected and hovered</span><output></output></label>
+        <label><input type="color" data-token="--dk-pop"><span>Second accent</span><output></output></label>
+        <label><input type="color" data-token="--dk-focus"><span>Focus ring</span><output></output></label>
+        <label><input type="color" data-token="--dk-danger"><span>Errors</span><output></output></label>
+      </div>
+      <h3 style="margin-block-start: 32px">Use it</h3>
+      <p style="margin-block: 6px 14px">Put these on the page, or on one element to theme only that part. There is also <code>--dk-radius</code> for corners and <code>--dk-font</code> for the typeface.</p>
+      <div class="code" data-name="your theme"><pre tabindex="0"><code>:root {}</code></pre></div>
+    </div>
+    <div>
+      <h3>Contrast</h3>
+      <ul class="ratio" role="list" id="ratios"></ul>
+      <div class="sampler">
+        <div class="top"><p role="status" id="verdict"></p><doodle-lappy id="judge"></doodle-lappy></div>
+        <div class="field"><label for="sample-list">Combobox</label><doodle-combobox id="sample-list" hint="Leave it empty to see an error" required><option>Pencil</option><option>Crayon</option><option>Marker</option></doodle-combobox></div>
+        <div class="inline"><doodle-switch id="sample-switch" checked></doodle-switch><label for="sample-switch">Switch</label></div>
+        <div class="inline"><doodle-button kind="primary"><button type="button" id="check">Show the error</button></doodle-button><doodle-button><button type="button" id="reset">Undo my changes</button></doodle-button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><p>Doodle Kit, a front end project by Hinduja Kanakala.</p><p><a href="https://hinduja-kanakala.netlify.app">See the portfolio</a></p></div></footer>
+</body>
+</html>

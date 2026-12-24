@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book an interview, Doodle Kit example</title>
+<meta name="description" content="A small interview booking form that uses every Doodle Kit component.">
+<link rel="icon" href="docs-assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="docs-assets/brand.css">
+<link rel="stylesheet" href="doodle-kit.css">
+<link rel="stylesheet" href="docs-assets/docs.css">
+<script src="docs-assets/theme-early.js"></script>
+<script type="module" src="docs-assets/docs.js"></script>
+<script type="module" src="docs-assets/example.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero small">
+<nav class="bar" aria-label="Main">
+  <a class="logo" href="index.html"><img src="docs-assets/logo.svg" alt="Doodle Kit"><span aria-hidden="true">Doodle Kit</span></a>
+  <div class="end"><a href="components.html">Components</a><a href="themes.html">Themes</a><a href="example.html" class="pill" aria-current="page">Example</a></div>
+</nav>
+<div class="wrap hero-in">
+  <h1>Book an interview</h1>
+  <p class="lead">A small form that uses all nine parts. Try sending it empty first.</p>
+</div>
+<svg class="wave" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M-9 34h9c120-34 240-34 380-8s260 34 420 6 260-30 400 2h9v32H-9z" fill="var(--dk-paper)"/><path d="M0 34c120-34 240-34 380-8s260 34 420 6 260-30 400 2" fill="none" stroke="var(--dk-ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap booking">
+  <div>
+    <form id="booking" novalidate aria-labelledby="form-title">
+      <h2 id="form-title">Your interview</h2>
+      <div class="pair">
+        <div class="field"><label for="who">Your name</label><input class="text-input" id="who" name="who" required autocomplete="name" aria-describedby="who-error"><p class="error" id="who-error" aria-live="polite"></p></div>
+        <div class="field"><label for="role">Role</label><doodle-combobox id="role" name="role" required placeholder="Start typing"><option>Front end developer</option><option>Full stack developer</option><option>PHP developer</option><option>UI engineer</option><option>Web developer intern</option></doodle-combobox></div>
+      </div>
+      <div class="pair">
+        <div class="field"><label for="date">Date</label><doodle-date-picker id="date" name="date" required hint="A weekday in the next 60 days"></doodle-date-picker></div>
+        <fieldset class="times"><legend>Time</legend>
+          <label><input type="radio" name="time" value="10:00" required aria-describedby="time-error">10:00</label><label><input type="radio" name="time" value="11:30" required aria-describedby="time-error">11:30</label><label><input type="radio" name="time" value="14:00" required aria-describedby="time-error">14:00</label><label><input type="radio" name="time" value="16:30" required aria-describedby="time-error">16:30</label>
+          <p class="error" id="time-error" aria-live="polite"></p>
+        </fieldset>
+      </div>
+      <div class="inline">
+        <doodle-switch id="remind" name="reminder" value="yes" checked></doodle-switch>
+        <span class="label-row"><label for="remind">Remind me the day before</label>
+        <button class="hint" type="button" id="remind-help" aria-label="About reminders">?</button></span>
+        <doodle-tooltip for="remind-help">One email, the day before, with the time and the link.</doodle-tooltip>
+      </div>
+      <div>
+        <h3 style="margin-block-end: 12px">What to expect</h3>
+        <doodle-tabs label="What to expect">
+          <section data-tab="Before"><p>Check your camera and find a quiet corner. Have one project ready to talk about.</p></section>
+          <section data-tab="During"><p>Forty five minutes. A short hello, a walk through your project, then your questions.</p></section>
+          <section data-tab="After"><p>You hear back either way, with one thing that went well and one to work on.</p></section>
+        </doodle-tabs>
+      </div>
+      <div class="inline"><doodle-button kind="primary"><button type="submit">Check the details</button></doodle-button><doodle-button><button type="reset">Start again</button></doodle-button></div>
+      <p class="soft">This is a demo. Nothing is sent or saved.</p>
+    </form>
+    <section class="booked" id="booked" aria-labelledby="booked-title" hidden>
+      <h2 id="booked-title" tabindex="-1">You are booked</h2>
+      <p id="booked-text"></p>
+      <p style="margin-block: 22px"><doodle-button><button type="button" id="again">Book another</button></doodle-button></p>
+    </section>
+  </div>
+  <aside class="aside buddy" aria-label="Lappy">
+    <p class="bubble" id="says">Four answers and you are done.</p>
+    <doodle-lappy id="helper"></doodle-lappy>
+  </aside>
+</div>
+<doodle-dialog>
+  <dialog id="confirm">
+    <h2>Is this right?</h2>
+    <dl class="summary" id="summary"></dl>
+    <div class="actions">
+      <doodle-button><button type="button" command="close" commandfor="confirm">Change something</button></doodle-button>
+      <doodle-button kind="primary" id="book"><button type="button" autofocus>Book it</button></doodle-button>
+    </div>
+  </dialog>
+</doodle-dialog>
+</main>
+<footer class="foot"><div class="wrap"><p>Doodle Kit, a front end project by Hinduja Kanakala.</p><p><a href="https://hinduja-kanakala.netlify.app">See the portfolio</a></p></div></footer>
+</body>
+</html>

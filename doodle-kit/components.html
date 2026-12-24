@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components, Doodle Kit</title>
+<meta name="description" content="Live demos, options and keyboard tables for every Doodle Kit component.">
+<link rel="icon" href="docs-assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="docs-assets/brand.css">
+<link rel="stylesheet" href="doodle-kit.css">
+<link rel="stylesheet" href="docs-assets/docs.css">
+<script src="docs-assets/theme-early.js"></script>
+<script type="module" src="docs-assets/docs.js"></script>
+<script type="module" src="docs-assets/components.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero small">
+<nav class="bar" aria-label="Main">
+  <a class="logo" href="index.html"><img src="docs-assets/logo.svg" alt="Doodle Kit"><span aria-hidden="true">Doodle Kit</span></a>
+  <div class="end"><a href="components.html" aria-current="page">Components</a><a href="themes.html">Themes</a><a href="example.html" class="pill">Example</a></div>
+</nav>
+<div class="wrap hero-in">
+  <h1>Components</h1>
+  <p class="lead">Nine parts, each with a live demo, the code, every option and every key.</p>
+</div>
+<svg class="wave" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M-9 34h9c120-34 240-34 380-8s260 34 420 6 260-30 400 2h9v32H-9z" fill="var(--dk-paper)"/><path d="M0 34c120-34 240-34 380-8s260 34 420 6 260-30 400 2" fill="none" stroke="var(--dk-ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap" style="padding-block-start: 28px"><div class="settings" data-settings></div></div>
+<div class="wrap docs">
+<nav class="toc" aria-label="Components"><ul><li><a href="#button">Button</a></li><li><a href="#dialog">Dialog</a></li><li><a href="#tabs">Tabs</a></li><li><a href="#combobox">Combobox</a></li><li><a href="#date-picker">Date picker</a></li><li><a href="#switch">Switch</a></li><li><a href="#tooltip">Tooltip</a></li><li><a href="#toast">Toast</a></li><li><a href="#lappy">Lappy</a></li></ul></nav>
+<div>
+<section class="component" id="button" aria-labelledby="button-title">
+<h2 id="button-title">Button</h2>
+<p>A real button that can show it is busy, so nobody sends a form twice.</p>
+<div class="demo">
+<doodle-button kind="primary" id="busy-demo"><button type="button">Send the form</button></doodle-button>
+<doodle-button><button type="button">Plain</button></doodle-button>
+<doodle-button><button type="button" disabled>Disabled</button></doodle-button>
+</div>
+<doodle-tabs label="Button docs">
+<section data-tab="Code"><div class="code" data-name="button"><pre tabindex="0"><code>&lt;doodle-button kind=&quot;primary&quot; id=&quot;send&quot;&gt;
+  &lt;button type=&quot;submit&quot;&gt;Send the form&lt;/button&gt;
+&lt;/doodle-button&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  form.addEventListener(&#x27;submit&#x27;, async (event) =&gt; {
+    event.preventDefault();
+    send.busy = true;
+    await save(new FormData(form));
+    send.busy = false;
+  });
+&lt;/script&gt;</code></pre></div></section>
+<section data-tab="Options"><div class="table"><table class="props"><caption>Attributes</caption><thead><tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>kind=&quot;primary&quot;</code></th><td>The one main action. Leave it out for a plain button.</td></tr>
+<tr><th scope="row"><code>busy</code></th><td>Shows moving dots and ignores clicks. Also a property.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Keyboard"><div class="table"><table class="props"><caption>Keys</caption><thead><tr><th scope="col">Key</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><th scope="row"><kbd>Enter</kbd> or <kbd>Space</kbd></th><td>Presses the button.</td></tr>
+<tr><th scope="row">Either key while busy</th><td>Nothing. Focus stays on the button.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Why it is built this way"><div class="notes"><p>It wraps a button in the light DOM. A button inside a shadow root cannot submit the form around it without extra code.</p><p>A busy button uses <code>aria-disabled</code>, not <code>disabled</code>. Disabling the button someone just pressed would throw away their place on the page. Screen readers hear "Working".</p><p>Pressing Enter in a text box makes the browser click the submit button. The kit stops that click too while the button is busy.</p></div></section>
+</doodle-tabs>
+</section>
+<section class="component" id="dialog" aria-labelledby="dialog-title">
+<h2 id="dialog-title">Dialog</h2>
+<p>The browser dialog, with a name, a close button and support for older browsers.</p>
+<div class="demo">
+<doodle-button><button type="button" command="show-modal" commandfor="rename">Rename the project</button></doodle-button>
+<p class="result" id="rename-result">The project is called Paper plane.</p>
+<doodle-dialog><dialog id="rename">
+  <h3>Rename the project</h3>
+  <form method="dialog" class="field" style="margin-block-start: 16px">
+    <label for="new-name">New name</label>
+    <input class="text-input" id="new-name" value="Paper plane" autocomplete="off" autofocus>
+    <div class="actions"><doodle-button><button type="button" command="close" commandfor="rename">Cancel</button></doodle-button><doodle-button kind="primary"><button value="save">Save</button></doodle-button></div>
+  </form>
+</dialog></doodle-dialog>
+</div>
+<doodle-tabs label="Dialog docs">
+<section data-tab="Code"><div class="code" data-name="dialog"><pre tabindex="0"><code>&lt;button command=&quot;show-modal&quot; commandfor=&quot;rename&quot;&gt;Rename&lt;/button&gt;
+
+&lt;doodle-dialog&gt;
+  &lt;dialog id=&quot;rename&quot;&gt;
+    &lt;h2&gt;Rename the project&lt;/h2&gt;
+    &lt;form method=&quot;dialog&quot;&gt;
+      &lt;label for=&quot;new-name&quot;&gt;New name&lt;/label&gt;
+      &lt;input id=&quot;new-name&quot; autofocus&gt;
+      &lt;button value=&quot;save&quot;&gt;Save&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/dialog&gt;
+&lt;/doodle-dialog&gt;</code></pre></div></section>
+<section data-tab="Options"><div class="table"><table class="props"><caption>On the dialog element</caption><thead><tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>id</code></th><td>What <code>commandfor</code> on a button points to.</td></tr>
+<tr><th scope="row"><code>closedby=&quot;any&quot;</code></th><td>A click outside also closes it. Leave it out when people could lose work.</td></tr>
+</tbody></table></div><div class="table"><table class="props"><caption>On doodle-dialog</caption><thead><tr><th scope="col">Property or method</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>show()</code></th><td>Opens it as a modal dialog.</td></tr>
+<tr><th scope="row"><code>close(result)</code></th><td>Closes it and sets <code>dialog.returnValue</code>.</td></tr>
+<tr><th scope="row"><code>open</code></th><td>True while it is open.</td></tr>
+</tbody></table></div><div class="table"><table class="props"><caption>Events</caption><thead><tr><th scope="col">Event</th><th scope="col">When</th></tr></thead><tbody>
+<tr><th scope="row"><code>close</code></th><td>It closed. Listen on the dialog element, because this event does not bubble.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Keyboard"><div class="table"><table class="props"><caption>Keys</caption><thead><tr><th scope="col">Key</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><th scope="row"><kbd>Tab</kbd></th><td>Moves to the next control in the dialog. After the last one the browser may stop at its own toolbar before it starts again.</td></tr>
+<tr><th scope="row"><kbd>Shift</kbd> + <kbd>Tab</kbd></th><td>The same, backwards.</td></tr>
+<tr><th scope="row"><kbd>Esc</kbd></th><td>Closes the dialog. Focus returns to the button that opened it.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Why it is built this way"><div class="notes"><p>There is no focus trap script. <code>showModal()</code> makes the page inert, which also works for screen reader keys that a script never sees.</p><p>The pattern says Tab should wrap inside the dialog. The native dialog also lets people reach the address bar, and that is kept on purpose.</p><p>It stays in the light DOM because <code>&lt;form method=&quot;dialog&quot;&gt;</code> only closes a dialog that is its own ancestor.</p><p>A dialog without a label is named by its first heading.</p></div></section>
+</doodle-tabs>
+</section>
+<section class="component" id="tabs" aria-labelledby="tabs-title">
+<h2 id="tabs-title">Tabs</h2>
+<p>Sections of a page that take turns. Without the script they are simply sections.</p>
+<div class="demo">
+<doodle-tabs label="Interview rounds">
+  <section data-tab="Phone"><p>Twenty minutes about you, the role and any questions you have.</p></section>
+  <section data-tab="Pairing"><p>One hour on a small bug, with your own editor. Looking things up is fine.</p></section>
+  <section data-tab="Team"><p>Meet two people you would work with every day.</p></section>
+</doodle-tabs>
+</div>
+<doodle-tabs label="Tabs docs">
+<section data-tab="Code"><div class="code" data-name="tabs"><pre tabindex="0"><code>&lt;doodle-tabs label=&quot;Interview rounds&quot;&gt;
+  &lt;section data-tab=&quot;Phone&quot;&gt;Twenty minutes about you.&lt;/section&gt;
+  &lt;section data-tab=&quot;Pairing&quot; data-selected&gt;One hour on a small bug.&lt;/section&gt;
+  &lt;section data-tab=&quot;Team&quot;&gt;Meet two people.&lt;/section&gt;
+&lt;/doodle-tabs&gt;</code></pre></div></section>
+<section data-tab="Options"><div class="table"><table class="props"><caption>Attributes</caption><thead><tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>label</code></th><td>A name for the row of tabs, for screen readers.</td></tr>
+<tr><th scope="row"><code>manual</code></th><td>Arrow keys only move focus. Enter or Space then opens the tab. Use it when a panel is slow to show.</td></tr>
+<tr><th scope="row"><code>data-tab</code></th><td>On each section: the text of its tab.</td></tr>
+<tr><th scope="row"><code>data-selected</code></th><td>On one section: open first.</td></tr>
+</tbody></table></div><div class="table"><table class="props"><caption>Properties</caption><thead><tr><th scope="col">Property or method</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>selected</code></th><td>The number of the open tab, from 0. You can set it.</td></tr>
+</tbody></table></div><div class="table"><table class="props"><caption>Events</caption><thead><tr><th scope="col">Event</th><th scope="col">When</th></tr></thead><tbody>
+<tr><th scope="row"><code>tabchange</code></th><td>Another tab opened. <code>event.detail</code> has its <code>index</code> and <code>name</code>.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Keyboard"><div class="table"><table class="props"><caption>Keys</caption><thead><tr><th scope="col">Key</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><th scope="row"><kbd>Tab</kbd></th><td>Moves to the open tab, then on to its panel.</td></tr>
+<tr><th scope="row"><kbd>Right</kbd> and <kbd>Left</kbd></th><td>Next and previous tab, going round at the ends. They swap in right-to-left text.</td></tr>
+<tr><th scope="row"><kbd>Home</kbd> and <kbd>End</kbd></th><td>First and last tab.</td></tr>
+<tr><th scope="row"><kbd>Enter</kbd> or <kbd>Space</kbd></th><td>Opens the focused tab, when <code>manual</code> is set.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Why it is built this way"><div class="notes"><p>The panels stay in the light DOM, so your styles, ids and search in page treat them as normal content.</p><p>A panel gets a tab stop only when it does not begin with a control. Otherwise keyboard users would stop twice.</p></div></section>
+</doodle-tabs>
+</section>
+<section class="component" id="combobox" aria-labelledby="combobox-title">
+<h2 id="combobox-title">Combobox</h2>
+<p>A text box with a list that filters as you type. The value must be one of the options.</p>
+<div class="demo">
+<form><div class="field"><label for="language">Favourite language</label>
+<doodle-combobox id="language" name="language" required hint="Try typing script" placeholder="Start typing"><option>CSS</option><option>HTML</option><option>JavaScript</option><option>Java</option><option>PHP</option><option>Python</option><option>SQL</option><option>TypeScript</option></doodle-combobox></div></form>
+</div>
+<doodle-tabs label="Combobox docs">
+<section data-tab="Code"><div class="code" data-name="combobox"><pre tabindex="0"><code>&lt;label for=&quot;language&quot;&gt;Favourite language&lt;/label&gt;
+&lt;doodle-combobox id=&quot;language&quot; name=&quot;language&quot; required
+                 hint=&quot;Try typing script&quot;&gt;
+  &lt;option value=&quot;css&quot;&gt;CSS&lt;/option&gt;
+  &lt;option value=&quot;js&quot;&gt;JavaScript&lt;/option&gt;
+  &lt;option value=&quot;ts&quot;&gt;TypeScript&lt;/option&gt;
+&lt;/doodle-combobox&gt;</code></pre></div></section>
+<section data-tab="Options"><div class="table"><table class="props"><caption>Attributes</caption><thead><tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>value</code></th><td>The value to start with, and to return to on reset.</td></tr>
+<tr><th scope="row"><code>name</code></th><td>The key used when the form is sent.</td></tr>
+<tr><th scope="row"><code>required</code></th><td>The form will not send without a value.</td></tr>
+<tr><th scope="row"><code>disabled</code></th><td>Also follows a disabled fieldset around it.</td></tr>
+<tr><th scope="row"><code>hint</code></th><td>Help text under the box, tied to it for screen readers.</td></tr>
+<tr><th scope="row"><code>placeholder</code></th><td>Example text inside the empty box.</td></tr>
+</tbody></table></div><div class="table"><table class="props"><caption>Properties and methods</caption><thead><tr><th scope="col">Property or method</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>value</code></th><td>The value of the chosen option, or an empty string.</td></tr>
+<tr><th scope="row"><code>open</code>, <code>close()</code></th><td>Whether the list shows, and a way to hide it.</td></tr>
+<tr><th scope="row"><code>setCustomValidity(text)</code></th><td>Shows your own error, for example from the server. The usual validity methods are there too.</td></tr>
+</tbody></table></div><div class="table"><table class="props"><caption>Events</caption><thead><tr><th scope="col">Event</th><th scope="col">When</th></tr></thead><tbody>
+<tr><th scope="row"><code>input</code>, <code>change</code></th><td>The person picked a new value. Read it from <code>event.target.value</code>.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Keyboard"><div class="table"><table class="props"><caption>Keys</caption><thead><tr><th scope="col">Key</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><th scope="row"><kbd>Down</kbd> and <kbd>Up</kbd></th><td>Open the list, or move through it. They go round at the ends.</td></tr>
+<tr><th scope="row"><kbd>Alt</kbd> + <kbd>Down</kbd></th><td>Opens the list without moving into it.</td></tr>
+<tr><th scope="row"><kbd>Enter</kbd></th><td>Chooses the option. With the list closed, it sends the form.</td></tr>
+<tr><th scope="row"><kbd>Esc</kbd></th><td>Closes the list. Pressed again, it clears the box.</td></tr>
+<tr><th scope="row"><kbd>Left</kbd>, <kbd>Right</kbd>, <kbd>Home</kbd>, <kbd>End</kbd></th><td>Move in the text, as in any text box.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Why it is built this way"><div class="notes"><p>The shadow root holds the box and its list together, because the box must point at the list and at the active option by id, and ids do not cross a shadow root.</p><p>Focus never leaves the text box. <code>aria-activedescendant</code> tells screen readers which option is active.</p><p>Plain <code>&lt;option&gt;</code> elements hold the data. Add or remove them at any time and the list follows.</p><p>For a short list that needs no filter, a native <code>&lt;select&gt;</code> is still the better choice.</p></div></section>
+</doodle-tabs>
+</section>
+<section class="component" id="date-picker" aria-labelledby="date-picker-title">
+<h2 id="date-picker-title">Date picker</h2>
+<p>Type a date in your own order, or pick one from a calendar.</p>
+<div class="demo">
+<form><div class="field"><label for="start">Start date</label>
+<doodle-date-picker id="start" name="start" required hint="Weekdays only"></doodle-date-picker></div></form>
+</div>
+<doodle-tabs label="Date picker docs">
+<section data-tab="Code"><div class="code" data-name="date picker"><pre tabindex="0"><code>&lt;label for=&quot;start&quot;&gt;Start date&lt;/label&gt;
+&lt;doodle-date-picker id=&quot;start&quot; name=&quot;start&quot; required
+                    min=&quot;2026-12-24&quot; hint=&quot;Weekdays only&quot;&gt;&lt;/doodle-date-picker&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  // Rule out single days. The date is always a &quot;2026-12-24&quot; string.
+  start.isDateDisabled = (date) =&gt; [0, 6].includes(new Date(date).getUTCDay());
+&lt;/script&gt;</code></pre></div></section>
+<section data-tab="Options"><div class="table"><table class="props"><caption>Attributes</caption><thead><tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>value</code>, <code>min</code>, <code>max</code></th><td>Dates written as <code>2026-12-24</code>.</td></tr>
+<tr><th scope="row"><code>name</code></th><td>The key used when the form is sent.</td></tr>
+<tr><th scope="row"><code>required</code></th><td>The form will not send without a value.</td></tr>
+<tr><th scope="row"><code>disabled</code></th><td>Also follows a disabled fieldset around it.</td></tr>
+<tr><th scope="row"><code>hint</code></th><td>Help text under the box, tied to it for screen readers.</td></tr>
+<tr><th scope="row"><code>placeholder</code></th><td>Example text inside the empty box.</td></tr>
+</tbody></table></div><div class="table"><table class="props"><caption>Properties and methods</caption><thead><tr><th scope="col">Property or method</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>value</code></th><td>The date as <code>2026-12-24</code>, or an empty string.</td></tr>
+<tr><th scope="row"><code>isDateDisabled</code></th><td>A function that gets a date and returns true to rule it out.</td></tr>
+<tr><th scope="row"><code>show()</code>, <code>close()</code></th><td>Open or close the calendar.</td></tr>
+</tbody></table></div><div class="table"><table class="props"><caption>Events</caption><thead><tr><th scope="col">Event</th><th scope="col">When</th></tr></thead><tbody>
+<tr><th scope="row"><code>input</code>, <code>change</code></th><td>The person picked a new value. Read it from <code>event.target.value</code>.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Keyboard"><div class="table"><table class="props"><caption>Keys</caption><thead><tr><th scope="col">Key</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><th scope="row"><kbd>Enter</kbd> or <kbd>Space</kbd> on the button</th><td>Opens the calendar on the chosen day, or today.</td></tr>
+<tr><th scope="row">Arrow keys</th><td>One day or one week. Left and Right swap in right-to-left text.</td></tr>
+<tr><th scope="row"><kbd>Home</kbd> and <kbd>End</kbd></th><td>First and last day of the week.</td></tr>
+<tr><th scope="row"><kbd>Page Up</kbd> and <kbd>Page Down</kbd></th><td>Previous and next month.</td></tr>
+<tr><th scope="row"><kbd>Shift</kbd> with either of those</th><td>Previous and next year.</td></tr>
+<tr><th scope="row"><kbd>Enter</kbd> or <kbd>Space</kbd> on a day</th><td>Chooses it, closes the calendar and returns to the button.</td></tr>
+<tr><th scope="row"><kbd>Esc</kbd></th><td>Closes without a change.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Why it is built this way"><div class="notes"><p>The order of day and month, the names and the first day of the week come from the browser, using the nearest <code>lang</code>. This page is <code>en-IN</code>, so it is day first.</p><p>Days outside the range can still get focus. Skipping them would leave a screen reader user guessing why the calendar jumped.</p><p>Dates are plain text values and the maths runs in UTC, so no time zone can move a day.</p><p>If you do not need your own look or ruled out days, use <code>&lt;input type=&quot;date&quot;&gt;</code>.</p></div></section>
+</doodle-tabs>
+</section>
+<section class="component" id="switch" aria-labelledby="switch-title">
+<h2 id="switch-title">Switch</h2>
+<p>On or off, right away. The face is awake when it is on.</p>
+<div class="demo">
+<div class="inline"><doodle-switch id="s1" name="reminders" checked></doodle-switch><label for="s1">Send reminders</label></div>
+<div class="inline"><doodle-switch id="s2" name="weekends"></doodle-switch><label for="s2">Include weekends</label></div>
+<div class="inline"><doodle-switch id="s3" disabled></doodle-switch><label for="s3">Not yours to change</label></div>
+</div>
+<doodle-tabs label="Switch docs">
+<section data-tab="Code"><div class="code" data-name="switch"><pre tabindex="0"><code>&lt;doodle-switch id=&quot;reminders&quot; name=&quot;reminders&quot; checked&gt;&lt;/doodle-switch&gt;
+&lt;label for=&quot;reminders&quot;&gt;Send reminders&lt;/label&gt;</code></pre></div></section>
+<section data-tab="Options"><div class="table"><table class="props"><caption>Attributes</caption><thead><tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>checked</code></th><td>Starts on.</td></tr>
+<tr><th scope="row"><code>value</code></th><td>What is sent when it is on. The default is <code>on</code>.</td></tr>
+<tr><th scope="row"><code>name</code></th><td>The key used when the form is sent.</td></tr>
+<tr><th scope="row"><code>required</code></th><td>The form will not send without a value.</td></tr>
+<tr><th scope="row"><code>disabled</code></th><td>Also follows a disabled fieldset around it.</td></tr>
+</tbody></table></div><div class="table"><table class="props"><caption>Properties</caption><thead><tr><th scope="col">Property or method</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>checked</code></th><td>True when it is on. You can set it.</td></tr>
+</tbody></table></div><div class="table"><table class="props"><caption>Events</caption><thead><tr><th scope="col">Event</th><th scope="col">When</th></tr></thead><tbody>
+<tr><th scope="row"><code>input</code>, <code>change</code></th><td>The person flipped it. Read <code>event.target.checked</code>.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Keyboard"><div class="table"><table class="props"><caption>Keys</caption><thead><tr><th scope="col">Key</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><th scope="row"><kbd>Space</kbd> or <kbd>Enter</kbd></th><td>Flips the switch.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Why it is built this way"><div class="notes"><p>The element itself is the control. <code>ElementInternals</code> gives it the switch role and state, so a normal label names it and can be clicked.</p><p>Like a checkbox, it sends nothing when it is off.</p><p>The position, the face and a thicker outline show the state, so it never depends on colour alone.</p></div></section>
+</doodle-tabs>
+</section>
+<section class="component" id="tooltip" aria-labelledby="tooltip-title">
+<h2 id="tooltip-title">Tooltip</h2>
+<p>A short extra note for a control. People must be fine without reading it.</p>
+<div class="demo">
+<button class="icon-button" type="button" id="undo" aria-label="Undo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-4"/></svg></button><doodle-tooltip for="undo">Takes back the last line you drew</doodle-tooltip>
+<doodle-button><button type="button" id="share">Share</button></doodle-button><doodle-tooltip for="share">Anyone with the link can look, only you can draw</doodle-tooltip>
+</div>
+<doodle-tabs label="Tooltip docs">
+<section data-tab="Code"><div class="code" data-name="tooltip"><pre tabindex="0"><code>&lt;button id=&quot;undo&quot; aria-label=&quot;Undo&quot;&gt;...&lt;/button&gt;
+&lt;doodle-tooltip for=&quot;undo&quot;&gt;Takes back the last line you drew&lt;/doodle-tooltip&gt;</code></pre></div></section>
+<section data-tab="Options"><div class="table"><table class="props"><caption>Attributes</caption><thead><tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>for</code></th><td>The id of the control it describes.</td></tr>
+</tbody></table></div><div class="table"><table class="props"><caption>Properties and methods</caption><thead><tr><th scope="col">Property or method</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>show()</code>, <code>hide()</code>, <code>open</code></th><td>For the rare case when you need them.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Keyboard"><div class="table"><table class="props"><caption>Keys</caption><thead><tr><th scope="col">Key</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><th scope="row"><kbd>Tab</kbd> to the control</th><td>Shows the tooltip.</td></tr>
+<tr><th scope="row"><kbd>Tab</kbd> away</th><td>Hides it.</td></tr>
+<tr><th scope="row"><kbd>Esc</kbd></th><td>Hides it and leaves focus alone. A dialog around it stays open.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Why it is built this way"><div class="notes"><p>It must be in the light DOM: <code>aria-describedby</code> on your button cannot point into a shadow root.</p><p>You can move the pointer onto the tooltip to read it. On a touch screen, hold the control for half a second.</p><p>It is positioned by a small script, because Firefox does not have CSS anchor positioning yet.</p></div></section>
+</doodle-tabs>
+</section>
+<section class="component" id="toast" aria-labelledby="toast-title">
+<h2 id="toast-title">Toast</h2>
+<p>A short message about something that just happened.</p>
+<div class="demo">
+<doodle-button><button type="button" data-toast="done">It worked</button></doodle-button>
+<doodle-button><button type="button" data-toast="info">Good to know</button></doodle-button>
+<doodle-button><button type="button" data-toast="problem">Something broke</button></doodle-button>
+</div>
+<doodle-tabs label="Toast docs">
+<section data-tab="Code"><div class="code" data-name="toast"><pre tabindex="0"><code>import { toast } from &#x27;./doodle-kit.js&#x27;;
+
+toast(&#x27;Saved.&#x27;, { tone: &#x27;done&#x27; });
+toast(&#x27;Could not save. Check your connection.&#x27;, { tone: &#x27;problem&#x27; });</code></pre></div></section>
+<section data-tab="Options"><div class="table"><table class="props"><caption>toast(message, options)</caption><thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>tone</code></th><td><code>info</code>, <code>done</code> or <code>problem</code>. It picks the face.</td></tr>
+<tr><th scope="row"><code>duration</code></th><td>Milliseconds on screen. The default is 6000, and a problem stays until it is dismissed. Use 0 to keep any toast.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Keyboard"><div class="table"><table class="props"><caption>Keys</caption><thead><tr><th scope="col">Key</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><th scope="row"><kbd>Tab</kbd></th><td>Reaches the dismiss button, at the end of the page.</td></tr>
+<tr><th scope="row"><kbd>Enter</kbd> or <kbd>Space</kbd></th><td>Dismisses it. Focus moves to the next toast, or back to where you were.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Why it is built this way"><div class="notes"><p>A toast never takes focus. It is read out through a live region that is on the page before the message arrives.</p><p>The timer stops while the pointer or focus is on the toast, and while the tab is hidden.</p><p>While a modal dialog is open the toast waits, because everything behind the dialog is out of reach.</p><p>Do not put the only copy of important news in a toast.</p></div></section>
+</doodle-tabs>
+</section>
+<section class="component" id="lappy" aria-labelledby="lappy-title">
+<h2 id="lappy-title">Lappy</h2>
+<p>The mascot. Ten moods, drawn as one SVG, coloured by the theme.</p>
+<div class="demo">
+<doodle-lappy id="lappy-demo" style="width: 150px; margin: -30px 14px 0"></doodle-lappy>
+<div class="field"><label for="lappy-mood">Mood</label><doodle-combobox id="lappy-mood" value="happy"><option value="happy">Happy</option><option value="joy">Full of joy</option><option value="love">In love</option><option value="wow">Surprised</option><option value="wink">Winking</option><option value="think">Thinking</option><option value="code">Reading code</option><option value="sad">Sad</option><option value="sleep">Asleep</option><option value="boot">Starting up</option></doodle-combobox></div>
+</div>
+<doodle-tabs label="Lappy docs">
+<section data-tab="Code"><div class="code" data-name="lappy"><pre tabindex="0"><code>&lt;doodle-lappy id=&quot;lappy&quot; mood=&quot;think&quot;&gt;&lt;/doodle-lappy&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  lappy.react(&#x27;joy&#x27;, { jump: true });  // for a moment, then back to think
+&lt;/script&gt;</code></pre></div></section>
+<section data-tab="Options"><div class="table"><table class="props"><caption>Attributes</caption><thead><tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>mood</code></th><td><code>happy</code>, <code>joy</code>, <code>love</code>, <code>wow</code>, <code>wink</code>, <code>think</code>, <code>code</code>, <code>sad</code>, <code>sleep</code>, <code>boot</code>.</td></tr>
+<tr><th scope="row"><code>label</code></th><td>A description, when the mood says something the text does not. Without it, screen readers skip the drawing.</td></tr>
+</tbody></table></div><div class="table"><table class="props"><caption>Methods</caption><thead><tr><th scope="col">Property or method</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>react(mood, options)</code></th><td>Shows a mood for a moment. Options are <code>jump</code> and <code>time</code> in milliseconds.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Keyboard"><div class="table"><table class="props"><caption>Keys</caption><thead><tr><th scope="col">Key</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><th scope="row">None</th><td>Lappy is a drawing and never takes focus.</td></tr>
+</tbody></table></div></section>
+<section data-tab="Why it is built this way"><div class="notes"><p>The shadow root keeps its class names and animations away from yours.</p><p>With reduced motion turned on, the moods still change but nothing moves.</p></div></section>
+</doodle-tabs>
+</section>
+</div>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><p>Doodle Kit, a front end project by Hinduja Kanakala.</p><p><a href="https://hinduja-kanakala.netlify.app">See the portfolio</a></p></div></footer>
+</body>
+</html>

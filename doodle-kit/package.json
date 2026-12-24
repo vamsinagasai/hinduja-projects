@@ -1,0 +1,23 @@
+{
+  "name": "doodle-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Accessible web components in a hand-drawn style, with no dependencies.",
+  "type": "module",
+  "exports": {
+    ".": "./doodle-kit.js",
+    "./doodle-kit.css": "./doodle-kit.css",
+    "./src/*": "./src/*"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "size": "node tests/size.mjs"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "puppeteer-core": "26.3.0"
+  }
+}

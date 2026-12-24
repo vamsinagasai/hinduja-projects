@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doodle Kit: accessible web components in plain JavaScript</title>
+<meta name="description" content="Nine accessible web components with no dependencies and no build step.">
+<link rel="icon" href="docs-assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="docs-assets/brand.css">
+<link rel="stylesheet" href="doodle-kit.css">
+<link rel="stylesheet" href="docs-assets/docs.css">
+<script src="docs-assets/theme-early.js"></script>
+<script type="module" src="docs-assets/docs.js"></script>
+<script type="module" src="docs-assets/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+<nav class="bar" aria-label="Main">
+  <a class="logo" href="index.html"><img src="docs-assets/logo.svg" alt="Doodle Kit"><span aria-hidden="true">Doodle Kit</span></a>
+  <div class="end"><a href="components.html">Components</a><a href="themes.html">Themes</a><a href="example.html" class="pill">Example</a></div>
+</nav>
+<div class="wrap hero-in home-hero">
+  <div class="words">
+    <h1>Nine small parts that work without a mouse</h1>
+    <p class="lead">Doodle Kit is a set of accessible web components in plain JavaScript. No dependencies and no build step. Everything on this page is live, so go on and click it.</p>
+    <div class="inline"><a class="link-button dark" href="#play">Try the parts</a><a class="link-button" href="components.html">Read the docs</a></div>
+  </div>
+  <div class="buddy"><p class="bubble" data-says>Hello, I am Lappy.</p><doodle-lappy mood="wink"></doodle-lappy></div>
+</div>
+<svg class="wave" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M-9 34h9c120-34 240-34 380-8s260 34 420 6 260-30 400 2h9v32H-9z" fill="var(--dk-paper)"/><path d="M0 34c120-34 240-34 380-8s260 34 420 6 260-30 400 2" fill="none" stroke="var(--dk-ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+</header>
+<main id="main" tabindex="-1">
+<section class="wrap" id="play" aria-labelledby="play-title">
+  <h2 id="play-title">Try the parts</h2>
+  <p>Each title opens its docs. Change the theme and the direction too, everything should follow.</p>
+  <div class="play">
+    <div class="side">
+      <div class="buddy"><p class="bubble" data-says>I am watching.</p><doodle-lappy></doodle-lappy></div>
+      <div class="card tasks">
+        <h3>Now put the mouse down</h3>
+        <p>Six things to do with only the keyboard.</p>
+        <ol role="list">
+          <li data-task="space"><span>Flip the switch with <kbd>Space</kbd><span class="visually-hidden" data-state></span></span></li>
+          <li data-task="combo"><span>Pick a mood with <kbd>Down</kbd> and <kbd>Enter</kbd><span class="visually-hidden" data-state></span></span></li>
+          <li data-task="month"><span>Change the month with <kbd>Page Down</kbd><span class="visually-hidden" data-state></span></span></li>
+          <li data-task="escape"><span>Close the dialog with <kbd>Esc</kbd><span class="visually-hidden" data-state></span></span></li>
+          <li data-task="end"><span>Reach the last tab with <kbd>End</kbd><span class="visually-hidden" data-state></span></span></li>
+          <li data-task="tip"><span>Find the tooltip with <kbd>Tab</kbd><span class="visually-hidden" data-state></span></span></li>
+        </ol>
+        <p class="count" role="status" id="count">0 of 6 done</p>
+      </div>
+    </div>
+    <div>
+      <div class="settings" data-settings></div>
+      <div class="parts" style="margin-block-start: 20px">
+<article class="part sun">
+  <div><h3><a href="components.html#switch">Switch</a></h3><p>Lappy sleeps when this is off.</p></div>
+  <div class="live"><div class="inline"><doodle-switch id="awake" checked></doodle-switch><label for="awake">Lappy is awake</label></div></div>
+</article>
+<article class="part sky">
+  <div><h3><a href="components.html#combobox">Combobox</a></h3><p>Type a few letters to filter.</p></div>
+  <div class="live"><div class="field"><label for="mood">Lappy is feeling</label><doodle-combobox id="mood" placeholder="Pick a mood"><option value="happy">Happy</option><option value="joy">Full of joy</option><option value="love">In love</option><option value="wow">Surprised</option><option value="wink">Winking</option><option value="think">Thinking</option><option value="code">Reading code</option><option value="sad">Sad</option><option value="sleep">Asleep</option><option value="boot">Starting up</option></doodle-combobox></div></div>
+</article>
+<article class="part lav">
+  <div><h3><a href="components.html#date-picker">Date picker</a></h3><p>Type a date, or open the calendar.</p></div>
+  <div class="live"><div class="field"><label for="day">Any day you like</label><doodle-date-picker id="day"></doodle-date-picker></div></div>
+</article>
+<article class="part pink">
+  <div><h3><a href="components.html#dialog">Dialog</a></h3><p>Focus goes in, and comes back out.</p></div>
+  <div class="live"><doodle-button><button type="button" command="show-modal" commandfor="hello">Open the dialog</button></doodle-button></div>
+</article>
+<article class="part mint wide">
+  <div><h3><a href="components.html#tabs">Tabs</a></h3><p>Arrow keys move, Home and End jump.</p></div>
+  <div class="live"><doodle-tabs label="How Lappy spends the day">
+    <section data-tab="Morning"><p>Starts up, checks the tests, waters the flower.</p></section>
+    <section data-tab="Noon"><p>Reads a pull request and asks one good question.</p></section>
+    <section data-tab="Night"><p>Closes the lid and dreams about semicolons.</p></section>
+  </doodle-tabs></div>
+</article>
+<article class="part peach">
+  <div><h3><a href="components.html#button">Button</a></h3><p>Goes busy without losing focus.</p></div>
+  <div class="live"><doodle-button id="save" kind="primary"><button type="button">Save the doodle</button></doodle-button></div>
+</article>
+<article class="part lav">
+  <div><h3><a href="components.html#tooltip">Tooltip</a></h3><p>Hover it, tab to it, or hold it down.</p></div>
+  <div class="live"><button class="icon-button" type="button" id="flower" aria-label="Water the flower"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" stroke-width="1.6"><g fill="#ffdcef"><circle cx="12" cy="4.500" r="2.600"/><circle cx="16" cy="7.300" r="2.600"/><circle cx="14.500" cy="11.800" r="2.600"/><circle cx="9.500" cy="11.800" r="2.600"/><circle cx="8" cy="7.300" r="2.600"/></g><circle cx="12" cy="8.500" r="2.200" fill="#ffe08a"/><path d="M12 14.500V22M12 20q4 0 5-3"/></svg></button><doodle-tooltip for="flower">It likes water, not coffee.</doodle-tooltip></div>
+</article>
+<article class="part sky">
+  <div><h3><a href="components.html#toast">Toast</a></h3><p>Read out loud, and it waits while you read.</p></div>
+  <div class="live"><div class="inline"><doodle-button><button type="button" id="good">Good news</button></doodle-button><doodle-button><button type="button" id="bad">Bad news</button></doodle-button></div></div>
+</article>
+<article class="part pink">
+  <div><h3><a href="components.html#lappy">Lappy</a></h3><p>A mascot with ten moods.</p></div>
+  <div class="live"><doodle-button><button type="button" id="pat">Pat Lappy</button></doodle-button></div>
+</article>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap made" aria-labelledby="made-title">
+  <div class="stack">
+    <h2 id="made-title">Two lines to start</h2>
+    <p>Copy the folder, add the stylesheet and the script, and write HTML. The browser loads the modules as they are.</p>
+    <div class="code" data-name="getting started"><pre tabindex="0"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;doodle-kit.css&quot;&gt;
+&lt;script type=&quot;module&quot; src=&quot;doodle-kit.js&quot;&gt;&lt;/script&gt;
+
+&lt;label for=&quot;alerts&quot;&gt;Email alerts&lt;/label&gt;
+&lt;doodle-switch id=&quot;alerts&quot; name=&quot;alerts&quot; checked&gt;&lt;/doodle-switch&gt;</code></pre></div>
+    <p class="soft">The whole kit is 70.7 KB of source, or 26.7 KB when each file is sent with gzip. Run <code>npm run size</code> to measure it again.</p>
+  </div>
+  <div class="stack">
+    <div><h3>Native first</h3><p>The button is a real button and the dialog is a real dialog. The kit adds what is missing and leaves the rest to the browser.</p></div>
+    <div><h3>Real form fields</h3><p>The switch, combobox and date picker send values, validate, reset and follow a disabled fieldset, like any input.</p></div>
+    <div><h3>Tested in a real browser</h3><p>Tests press the keys in Chrome, then check focus, form data and what assistive technology is told. Every page is scanned in every theme.</p></div>
+    <p><a href="example.html">See all of it in one booking form</a></p>
+  </div>
+</section>
+<doodle-dialog>
+  <dialog id="hello" closedby="any">
+    <h2>You found the dialog</h2>
+    <p style="margin-block-start: 10px">The page behind it is out of reach until you close this. Press <kbd>Esc</kbd>, click outside, or use a button. Focus goes back to where you were.</p>
+    <form method="dialog" class="actions"><doodle-button kind="primary"><button value="ok" autofocus>Nice</button></doodle-button></form>
+  </dialog>
+</doodle-dialog>
+</main>
+<footer class="foot"><div class="wrap"><p>Doodle Kit, a front end project by Hinduja Kanakala.</p><p><a href="https://hinduja-kanakala.netlify.app">See the portfolio</a></p></div></footer>
+</body>
+</html>

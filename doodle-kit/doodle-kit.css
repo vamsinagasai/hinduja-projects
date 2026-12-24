@@ -1,0 +1,97 @@
+/* Theme tokens, and styles for the elements that live in the light DOM:
+   button, dialog, tabs and tooltip. The others carry their own styles. */
+:root {
+  --dk-ink: #17171c;
+  --dk-soft: #55555f;
+  --dk-paper: #fff;
+  --dk-fill: #e3e1ff;
+  --dk-pop: #ffe08a;
+  --dk-focus: #5b4be0;
+  --dk-danger: #b3261e;
+  --dk-radius: 8px;
+}
+
+:is(doodle-button, doodle-dialog, doodle-tabs, doodle-tooltip) :focus-visible {
+  outline: 3px solid var(--dk-focus);
+  outline-offset: 2px;
+}
+.dk-sr {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+doodle-combobox:not(:defined) > option { display: none; }
+
+/* Button */
+doodle-button { display: inline-block; position: relative; }
+doodle-button > button {
+  position: relative; box-sizing: border-box; width: 100%; min-height: 46px; padding: 9px 18px;
+  font: inherit; font-weight: 500; color: var(--dk-ink); cursor: pointer;
+  background: var(--dk-paper); border: 1.5px solid var(--dk-ink); border-radius: var(--dk-radius);
+  box-shadow: 0 3px 0 var(--dk-ink);
+}
+doodle-button > button:hover { background: var(--dk-fill); }
+doodle-button > button:active { translate: 0 3px; box-shadow: none; }
+doodle-button[kind=primary] > button { background: var(--dk-ink); color: var(--dk-paper); box-shadow: 0 3px 0 var(--dk-focus); }
+doodle-button[kind=primary] > button:hover { background: color-mix(in srgb, var(--dk-ink) 82%, var(--dk-focus)); }
+doodle-button[kind=primary] > button:active { box-shadow: none; }
+doodle-button > button:disabled { opacity: .45; cursor: not-allowed; translate: none; box-shadow: none; }
+doodle-button[busy] > button { cursor: progress; color: transparent; translate: none; }
+doodle-button[busy]::after {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 38px; height: 8px;
+  color: var(--dk-ink); pointer-events: none;
+  background: radial-gradient(circle closest-side, currentColor 92%, transparent) 0 0 / 15px 8px;
+}
+doodle-button[busy][kind=primary]::after { color: var(--dk-paper); }
+
+/* Dialog */
+doodle-dialog > dialog {
+  box-sizing: border-box; position: fixed; width: min(480px, 100vw - 24px); max-width: none; max-height: calc(100dvh - 24px);
+  padding: 24px; overflow: auto; overscroll-behavior: contain;
+  color: var(--dk-ink); background: var(--dk-paper);
+  border: 1.5px solid var(--dk-ink); border-radius: 12px; box-shadow: 0 5px 0 var(--dk-ink);
+}
+doodle-dialog > dialog:not([open]) { display: none; }
+doodle-dialog > dialog::backdrop { background: rgb(23 23 28 / .45); overflow: hidden; overscroll-behavior: contain; }
+doodle-dialog > dialog > :is(h1, h2, h3):first-child { margin-block-start: 0; padding-inline-end: 40px; }
+.dk-close {
+  position: absolute; inset-block-start: 12px; inset-inline-end: 12px;
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  color: inherit; background: none; border: 0; border-radius: var(--dk-radius); cursor: pointer;
+}
+.dk-close:hover { background: var(--dk-fill); }
+.dk-close svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* Tabs */
+doodle-tabs { display: block; }
+.dk-tablist { display: flex; flex-wrap: wrap; gap: 0 6px; border-block-end: 1.5px solid var(--dk-ink); }
+.dk-tablist > button {
+  min-height: 44px; margin-block-end: -1.5px; padding: 8px 16px; font: inherit; font-weight: 500;
+  color: var(--dk-ink); background: none; cursor: pointer;
+  border: 1.5px solid transparent;
+  border-start-start-radius: var(--dk-radius); border-start-end-radius: var(--dk-radius);
+}
+.dk-tablist > button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.dk-tablist > button[aria-selected=true] {
+  background: var(--dk-fill); border-color: var(--dk-ink); border-block-end-color: var(--dk-fill); text-decoration: none;
+}
+doodle-tabs > [role=tabpanel] { padding-block-start: 18px; }
+
+/* Tooltip */
+doodle-tooltip:not(:popover-open) { display: none; }
+doodle-tooltip {
+  position: fixed; inset: auto; box-sizing: border-box; width: max-content; max-width: min(280px, 100vw - 16px);
+  margin: 0; padding: 8px 12px; font-size: .94rem; line-height: 1.4; font-weight: 400;
+  color: var(--dk-paper); background: var(--dk-ink); border: 1.5px solid var(--dk-ink); border-radius: var(--dk-radius);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  doodle-button[busy]::after { animation: dk-dots .9s steps(1) infinite; }
+  @keyframes dk-dots { 0% { clip-path: inset(0 27px 0 0); } 33% { clip-path: inset(0 13px 0 0); } 66% { clip-path: none; } }
+}
+[dir=rtl] doodle-button[busy]::after { scale: -1 1; }
+
+@media (forced-colors: active) {
+  doodle-button[busy] > button { forced-color-adjust: none; color: GrayText; background: Canvas; border-color: GrayText; }
+  doodle-button[busy]::after { display: none; }
+  .dk-tablist > button[aria-selected=true] { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+}
