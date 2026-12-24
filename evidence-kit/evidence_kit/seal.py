@@ -177,6 +177,7 @@ def _check_file(folder: Path, entry: dict, check: Check) -> None:
 
 def _find_added_files(folder: Path, known: set, check: Check) -> None:
     for parent, folders, names in os.walk(folder):
+        folders.sort()  # Disks list folders in any order. The report should not change with it.
         links = [name for name in folders if os.path.islink(os.path.join(parent, name))]
         for name in sorted(names + links):
             path = Path(parent, name).relative_to(folder).as_posix()
