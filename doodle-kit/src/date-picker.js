@@ -116,6 +116,9 @@ export class DoodleDatePicker extends Field {
     if (this.open || this.isDisabled) return;
     this.#focused = this.#insideRange(this.#value || today());
     this.#renderMonth();
+    // The dialog returns focus to whatever had it before, and does so at once.
+    // Waiting for the close event could pull focus back from the next field.
+    this.button.focus();
     this.dialog.showModal();
     this.#stopPlacing = keepPlaced(this.dialog, this.box, { gap: 8 });
     this.#focusDay();
@@ -204,9 +207,6 @@ export class DoodleDatePicker extends Field {
   #onClose() {
     this.#stopPlacing();
     this.toggleAttribute('open', false);
-    // The native dialog returns focus to whatever had it, which is the button
-    // unless the page called show(). The pattern always asks for the button.
-    this.button.focus();
     this.dispatchEvent(new Event('close'));
   }
 

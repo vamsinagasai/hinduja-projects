@@ -101,6 +101,8 @@ test('the keyboard list on the home page can be finished without a mouse', async
   await kit.press('Enter', 'Escape', 'Tab', 'Tab', 'End');
   await page.focus('#save button');
   await kit.press('Tab', 'Tab');
+  // The browser reports a closed dialog a moment later, so wait for the last tick.
+  await page.waitForFunction(() => !document.querySelector('[data-task]:not(.done)'), { timeout: 5000 });
   assert.equal(await page.$eval('#count', (count) => count.textContent), 'All done. No mouse needed.');
 });
 

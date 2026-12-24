@@ -296,6 +296,25 @@ describe('date picker', () => {
     assert.match(await inside('#p', '.box button', 'aria-label'), /^Change date, Friday,? 25 December,? 2026$/);
   });
 
+  test('closing never takes focus back from the next field', async () => {
+    await kit.mount(markup('value="2026-12-24"'));
+    const focused = await page.evaluate(async () => {
+      const picker = document.querySelector('doodle-date-picker');
+      const next = document.body.appendChild(document.createElement('input'));
+      next.id = 'next';
+      picker.show();
+      const closed = new Promise((resolve) => { picker.addEventListener('close', resolve, { once: true }); });
+      picker.close();
+      const returned = picker.shadowRoot.activeElement === picker.button;
+      next.focus();
+      await closed;
+      const kept = document.activeElement === next;
+      next.remove();
+      return [returned, kept];
+    });
+    assert.deepEqual(focused, [true, true]);
+  });
+
   test('Escape changes nothing and returns to the button', async () => {
     await open('value="2026-12-24"');
     await kit.press('ArrowRight', 'Escape');
