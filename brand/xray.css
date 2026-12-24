@@ -1,0 +1,72 @@
+/* Shared by knee-xray and chest-xray. Edit in brand/, then run: python3 scripts/sync_brand.py */
+main{padding-block:28px 72px}
+section+section{margin-top:72px}
+section>h2{margin-bottom:10px}
+section>p{max-width:64ch}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:36px 12px}
+.intro>div{max-width:620px}
+.intro p{margin-top:14px;font-size:1.2rem;line-height:1.45}
+.intro img{flex:none;width:min(300px,32vw);height:auto;border:var(--line);border-radius:12px}
+.note{display:flex;gap:12px;padding:14px 18px;margin-bottom:36px;background:var(--sun)}
+.note svg{flex:none;width:26px;height:26px;margin-top:1px}
+
+/* choosing a picture */
+.choose{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px;margin-bottom:16px}
+.choose .actions{display:flex;flex-wrap:wrap;gap:12px}
+.pick{cursor:pointer}
+.pick:has(:focus-visible){outline:3px solid var(--violet);outline-offset:3px}
+.tray{display:grid;grid-template-columns:repeat(10,1fr);gap:10px}
+.tray button{display:block;width:100%;padding:0;aspect-ratio:1;overflow:hidden;background:var(--ink);border:var(--line);border-radius:8px}
+.tray img{display:block;width:100%;height:100%;object-fit:cover}
+.tray button:hover{outline:3px solid #a79ff5}
+.tray button[aria-pressed=true]{outline:4px solid var(--violet);outline-offset:1px}
+.tray button:focus-visible{outline:4px solid var(--violet);outline-offset:4px}
+
+.choose~.hint{max-width:none;margin-top:12px;font-size:.98rem}
+.keep,.bar .logo{white-space:nowrap}
+
+/* picture and result side by side */
+.bench{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:24px}
+.view{position:sticky;top:16px;padding:14px}
+.stage{position:relative;aspect-ratio:1;overflow:hidden;background:#000;border-radius:6px}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage img{object-fit:contain}
+.stage p{position:absolute;inset:0;display:grid;place-content:center;padding:20px;color:#fff;text-align:center}
+.stage.over{outline:4px dashed var(--violet);outline-offset:-10px}
+.heat{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 14px;padding:14px 4px 2px}
+.heat input{width:100%;min-width:0;height:28px;margin:0;accent-color:var(--violet)}
+.heat output{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.key{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:.95rem}
+.key i{width:22px;height:12px;border:1px solid var(--ink);margin-right:-9px}
+.key i:nth-of-type(1){background:#5b4be0}.key i:nth-of-type(2){background:#ff7fb5}.key i:nth-of-type(3){background:#ffe08a;margin-right:0}
+.result{padding:22px}
+.verdict{display:flex;align-items:center;gap:18px}
+.verdict [data-mascot]{flex:none;width:92px}
+.verdict p{margin-top:4px}
+.result h3{margin:24px 0 10px}
+.words p+p{margin-top:10px}
+.words{margin-top:20px}
+.aside{padding:10px 14px;margin-top:16px;background:var(--sun);border:var(--line);border-radius:8px}
+.aside.bad{background:var(--pink)}
+[aria-busy=true] .answer{opacity:.35}
+
+/* tables: chances and the test results */
+.scroll{overflow-x:auto}
+.grid{border-collapse:separate;border-spacing:4px;font-variant-numeric:tabular-nums}
+.grid caption{padding:0 4px 8px;text-align:left;color:var(--soft);caption-side:top}
+.grid :is(th,td){padding:7px 8px;text-align:center;border-radius:6px;font-weight:400}
+.grid tbody th{text-align:left;padding-left:4px;line-height:1.2}
+.grid td{min-width:44px;border:1px solid #cfcfda}
+.grid .corner{border:0}
+.grid td.top{border:2px solid var(--ink);font-weight:600}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 56px;align-items:start;margin-top:14px}
+.score p+p{margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.steps li{padding:18px}
+.steps h3{margin-bottom:6px}
+.steps li:nth-child(1){background:var(--sky)}.steps li:nth-child(2){background:var(--mint)}.steps li:nth-child(3){background:var(--pink)}.steps li:nth-child(4){background:var(--lav)}
+
+@media(max-width:900px){.bench{grid-template-columns:minmax(0,1fr)}.view{position:static;width:min(100%,560px);margin-inline:auto}.steps{grid-template-columns:repeat(2,1fr)}.score{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.tray{grid-template-columns:repeat(5,1fr)}section+section{margin-top:56px}}
+@media(max-width:560px){.intro{padding-block:26px 6px}.intro img{display:none}.intro p{font-size:1.1rem}.result{padding:16px}.steps{grid-template-columns:minmax(0,1fr)}.verdict [data-mascot]{width:76px}.choose .actions,.choose .btn{width:100%}.bar .end a:not(.pill){display:none}.grid{border-spacing:2px;font-size:.9rem}.grid :is(th,td){padding:6px 2px}.grid td{min-width:36px}}
+@media(max-width:374px){.grid{font-size:.78rem}.grid td{min-width:30px}}
