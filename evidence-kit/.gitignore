@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# Real cases hold details about a real computer. Never commit one.
+/case*/
+/cases/
+/demo*/

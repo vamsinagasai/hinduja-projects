@@ -1,0 +1,75 @@
+{
+  "system": {
+    "replace": [
+      {"item": "Started", "value": "2026-12-24T07:42:06Z"}
+    ]
+  },
+  "os": {
+    "replace": [
+      {"item": "Kernel", "value": "6.8.0-51-generic"}
+    ]
+  },
+  "accounts": {
+    "add": [
+      {"name": "support2"}
+    ]
+  },
+  "startup": {
+    "add": [
+      {"name": "Notes sync", "program": "/home/asha/.local/bin/notes-sync", "source": "/home/asha/.config/autostart"}
+    ]
+  },
+  "ports": {
+    "add": [
+      {"port": 7070, "address": "0.0.0.0", "process": "notes-sync", "pid": 2310}
+    ],
+    "remove": [
+      {"port": 3000}
+    ]
+  },
+  "processes": {
+    "add": [
+      {"pid": 2310, "parent": 1890, "user": "asha", "started": "2026-12-24T08:03:46Z", "name": "notes-sync", "path": "/home/asha/.local/bin/notes-sync"},
+      {"pid": 5120, "parent": 2310, "user": "asha", "started": "2026-12-24T08:47:02Z", "name": "updater", "path": "/tmp/notes-sync/updater"}
+    ],
+    "remove": [
+      {"name": "node"},
+      {"name": "code"}
+    ]
+  },
+  "apps": {
+    "replace": [
+      {"name": "firefox", "version": "133.0.3", "source": "dpkg"},
+      {"name": "openssl", "version": "3.0.14", "source": "dpkg"}
+    ],
+    "add": [
+      {"name": "rsync", "version": "3.2.7", "source": "dpkg"}
+    ],
+    "remove": [
+      {"name": "vlc"}
+    ]
+  },
+  "disks": {
+    "status": "ok",
+    "note": "",
+    "add": [
+      {"mount": "/", "device": "/dev/nvme0n1p2", "type": "ext4", "size": 502000000000, "free": 212000000000},
+      {"mount": "/boot/efi", "device": "/dev/nvme0n1p1", "type": "vfat", "size": 535000000, "free": 528000000},
+      {"mount": "/media/asha/BACKUP", "device": "/dev/sda1", "type": "exfat", "size": 64000000000, "free": 3100000000}
+    ]
+  },
+  "usb": {
+    "add": [
+      {"name": "USB storage stick", "maker": "Sample Devices", "device_id": "1209:0003"}
+    ]
+  },
+  "files": {
+    "add": [
+      {"path": "invoices/annual-report\u202efdp.exe", "size": 734208, "modified": "2026-12-24T08:46:55Z"},
+      {"path": "notes/thursday-plan.md", "size": 1702, "modified": "2026-12-24T08:15:20Z"}
+    ],
+    "replace": [
+      {"path": "projects/recipe-site/src/index.js", "size": 5120, "modified": "2026-12-23T17:31:40Z"}
+    ]
+  }
+}

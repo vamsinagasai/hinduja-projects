@@ -1,0 +1,137 @@
+{
+  "system": {
+    "status": "ok",
+    "rows": [
+      {"item": "Computer name", "value": "asha-laptop"},
+      {"item": "Model", "value": "Sample laptop 14"},
+      {"item": "Processor", "value": "x86_64"},
+      {"item": "Memory", "value": "16.6 GB"},
+      {"item": "Started", "value": "2026-12-21T07:42:06Z"}
+    ]
+  },
+  "os": {
+    "status": "ok",
+    "rows": [
+      {"item": "Name", "value": "Ubuntu"},
+      {"item": "Version", "value": "24.04.1 LTS (Noble Numbat)"},
+      {"item": "Kernel", "value": "6.8.0-49-generic"}
+    ]
+  },
+  "accounts": {
+    "status": "ok",
+    "rows": [
+      {"name": "root"},
+      {"name": "asha"},
+      {"name": "ravi"}
+    ]
+  },
+  "startup": {
+    "status": "ok",
+    "rows": [
+      {"name": "Files backup", "program": "/usr/bin/deja-dup", "source": "/etc/xdg/autostart"},
+      {"name": "Print queue", "program": "/usr/bin/system-config-printer-applet", "source": "/etc/xdg/autostart"},
+      {"name": "Password reminder", "program": "/usr/bin/gnome-keyring-daemon", "source": "/etc/xdg/autostart"},
+      {"name": "cron.service", "program": "", "source": "systemd"},
+      {"name": "cups.service", "program": "", "source": "systemd"},
+      {"name": "NetworkManager.service", "program": "", "source": "systemd"},
+      {"name": "postgresql.service", "program": "", "source": "systemd"},
+      {"name": "ssh.service", "program": "", "source": "systemd"},
+      {"name": "systemd-resolved.service", "program": "", "source": "systemd"},
+      {"name": "ufw.service", "program": "", "source": "systemd"}
+    ]
+  },
+  "ports": {
+    "status": "ok",
+    "note": "Without administrator rights, program names are only known for your own programs.",
+    "rows": [
+      {"port": 22, "address": "0.0.0.0", "process": "sshd", "pid": 1012},
+      {"port": 22, "address": "::", "process": "sshd", "pid": 1012},
+      {"port": 53, "address": "127.0.0.53", "process": "systemd-resolve", "pid": 688},
+      {"port": 631, "address": "127.0.0.1", "process": "cupsd", "pid": 934},
+      {"port": 631, "address": "::1", "process": "cupsd", "pid": 934},
+      {"port": 3000, "address": "127.0.0.1", "process": "node", "pid": 4310},
+      {"port": 5432, "address": "127.0.0.1", "process": "postgres", "pid": 1120}
+    ]
+  },
+  "processes": {
+    "status": "ok",
+    "rows": [
+      {"pid": 1, "parent": 0, "user": "root", "started": "2026-12-21T07:42:06Z", "name": "systemd", "path": "/usr/lib/systemd/systemd"},
+      {"pid": 402, "parent": 1, "user": "root", "started": "2026-12-21T07:42:08Z", "name": "systemd-journald", "path": "/usr/lib/systemd/systemd-journald"},
+      {"pid": 688, "parent": 1, "user": "systemd-resolve", "started": "2026-12-21T07:42:09Z", "name": "systemd-resolved", "path": "/usr/lib/systemd/systemd-resolved"},
+      {"pid": 701, "parent": 1, "user": "root", "started": "2026-12-21T07:42:09Z", "name": "NetworkManager", "path": "/usr/sbin/NetworkManager"},
+      {"pid": 812, "parent": 1, "user": "root", "started": "2026-12-21T07:42:10Z", "name": "cron", "path": "/usr/sbin/cron"},
+      {"pid": 934, "parent": 1, "user": "root", "started": "2026-12-21T07:42:11Z", "name": "cupsd", "path": "/usr/sbin/cupsd"},
+      {"pid": 1012, "parent": 1, "user": "root", "started": "2026-12-21T07:42:11Z", "name": "sshd", "path": "/usr/sbin/sshd"},
+      {"pid": 1120, "parent": 1, "user": "postgres", "started": "2026-12-21T07:42:12Z", "name": "postgres", "path": "/usr/lib/postgresql/16/bin/postgres"},
+      {"pid": 1124, "parent": 1120, "user": "postgres", "started": "2026-12-21T07:42:12Z", "name": "postgres", "path": "/usr/lib/postgresql/16/bin/postgres"},
+      {"pid": 1890, "parent": 1, "user": "asha", "started": "2026-12-21T08:03:40Z", "name": "systemd", "path": "/usr/lib/systemd/systemd"},
+      {"pid": 1962, "parent": 1890, "user": "asha", "started": "2026-12-21T08:03:41Z", "name": "gnome-shell", "path": "/usr/bin/gnome-shell"},
+      {"pid": 2044, "parent": 1890, "user": "asha", "started": "2026-12-21T08:03:42Z", "name": "pipewire", "path": "/usr/bin/pipewire"},
+      {"pid": 2101, "parent": 1890, "user": "asha", "started": "2026-12-21T08:03:44Z", "name": "deja-dup", "path": "/usr/bin/deja-dup"},
+      {"pid": 2207, "parent": 1890, "user": "asha", "started": "2026-12-21T08:03:45Z", "name": "gnome-keyring-daemon", "path": "/usr/bin/gnome-keyring-daemon"},
+      {"pid": 2950, "parent": 1962, "user": "asha", "started": "2026-12-21T08:05:02Z", "name": "nautilus", "path": "/usr/bin/nautilus"},
+      {"pid": 3105, "parent": 1962, "user": "asha", "started": "2026-12-21T08:06:17Z", "name": "firefox", "path": "/usr/lib/firefox/firefox"},
+      {"pid": 3177, "parent": 3105, "user": "asha", "started": "2026-12-21T08:06:18Z", "name": "firefox", "path": "/usr/lib/firefox/firefox"},
+      {"pid": 4021, "parent": 1962, "user": "asha", "started": "2026-12-21T08:20:33Z", "name": "gnome-terminal-server", "path": "/usr/libexec/gnome-terminal-server"},
+      {"pid": 4044, "parent": 4021, "user": "asha", "started": "2026-12-21T08:20:34Z", "name": "bash", "path": "/usr/bin/bash"},
+      {"pid": 4310, "parent": 4044, "user": "asha", "started": "2026-12-21T08:24:50Z", "name": "node", "path": "/usr/bin/node"},
+      {"pid": 4522, "parent": 1962, "user": "asha", "started": "2026-12-21T08:31:09Z", "name": "code", "path": "/usr/share/code/code"}
+    ]
+  },
+  "apps": {
+    "status": "ok",
+    "rows": [
+      {"name": "bash", "version": "5.2.21", "source": "dpkg"},
+      {"name": "code", "version": "1.96.0", "source": "dpkg"},
+      {"name": "cron", "version": "3.0pl1", "source": "dpkg"},
+      {"name": "cups", "version": "2.4.7", "source": "dpkg"},
+      {"name": "curl", "version": "8.5.0", "source": "dpkg"},
+      {"name": "deja-dup", "version": "45.2", "source": "dpkg"},
+      {"name": "firefox", "version": "133.0", "source": "dpkg"},
+      {"name": "git", "version": "2.43.0", "source": "dpkg"},
+      {"name": "gnome-shell", "version": "46.0", "source": "dpkg"},
+      {"name": "libreoffice-writer", "version": "24.2.7", "source": "dpkg"},
+      {"name": "nautilus", "version": "46.2", "source": "dpkg"},
+      {"name": "nodejs", "version": "20.18.1", "source": "dpkg"},
+      {"name": "openssh-server", "version": "9.6p1", "source": "dpkg"},
+      {"name": "openssl", "version": "3.0.13", "source": "dpkg"},
+      {"name": "postgresql-16", "version": "16.6", "source": "dpkg"},
+      {"name": "python3", "version": "3.12.3", "source": "dpkg"},
+      {"name": "ufw", "version": "0.36.2", "source": "dpkg"},
+      {"name": "vlc", "version": "3.0.20", "source": "dpkg"}
+    ]
+  },
+  "disks": {
+    "status": "timeout",
+    "note": "Stopped after 20 seconds without an answer.",
+    "rows": []
+  },
+  "network": {
+    "status": "ok",
+    "rows": [
+      {"name": "lo", "state": "up", "mac": "", "addresses": "127.0.0.1, ::1"},
+      {"name": "enp0s25", "state": "down", "mac": "02:00:5e:10:00:01", "addresses": ""},
+      {"name": "wlp3s0", "state": "up", "mac": "02:00:5e:10:00:02", "addresses": "192.0.2.14, 2001:db8::14"}
+    ]
+  },
+  "usb": {
+    "status": "ok",
+    "rows": [
+      {"name": "Wireless mouse", "maker": "Sample Devices", "device_id": "1209:0001"},
+      {"name": "Laptop camera", "maker": "Sample Devices", "device_id": "1209:0002"}
+    ]
+  },
+  "files": {
+    "status": "ok",
+    "rows": [
+      {"path": "projects/recipe-site/src/index.js", "size": 4812, "modified": "2026-12-21T08:55:12Z"},
+      {"path": "projects/recipe-site/package.json", "size": 911, "modified": "2026-12-21T08:40:03Z"},
+      {"path": "notes/monday-plan.md", "size": 1460, "modified": "2026-12-21T08:12:48Z"},
+      {"path": "photos/garden-01.jpg", "size": 3841022, "modified": "2026-12-20T16:20:00Z"},
+      {"path": "photos/garden-02.jpg", "size": 4102558, "modified": "2026-12-20T16:20:31Z"},
+      {"path": "invoices/december-draft.pdf", "size": 88213, "modified": "2026-12-19T11:02:09Z"},
+      {"path": "notes/reading-list.md", "size": 2210, "modified": "2026-12-18T19:44:27Z"}
+    ]
+  }
+}

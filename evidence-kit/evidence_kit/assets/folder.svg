@@ -1,0 +1,11 @@
+<svg class="folder" viewBox="0 0 260 214" fill="none" stroke="#17171c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="128" cy="204" rx="92" ry="7" fill="#17171c" fill-opacity=".13" stroke="none"/>
+<path d="M36 40h52l16 18h104v132a10 10 0 0 1-10 10H46a10 10 0 0 1-10-10z" fill="#ffe08a"/>
+<g class="sheet"><rect x="60" y="14" width="124" height="130" rx="6" fill="#fff"/><path d="M76 38l6 6 11-13M76 66l6 6 11-13M106 40h58M106 68h42"/></g>
+<path d="M24 88h198l-15 101a13 13 0 0 1-13 11H52a13 13 0 0 1-13-11z" fill="#ffd05c"/>
+<g class="face-ok"><path d="M97 126v11M149 126v11" stroke-width="5"/><path d="M109 149q14 14 28 0"/></g>
+<g class="face-broken"><path d="M88 118l14-6M158 118l-14-6"/><path d="M97 129v10M149 129v10" stroke-width="5"/><path d="M109 160q14-13 28 0"/></g>
+<path d="M76 150h13M157 150h13" stroke="#ff9ec9" stroke-width="7"/>
+<g class="stamp-ok"><path d="M196 172l-8 30 14-7 8 13 6-32M220 172l12 28-15-4-6 13-6-32" fill="#ffdcef"/><circle cx="208" cy="152" r="29" fill="#e3e1ff"/><path d="M195 153l9 9 17-20" stroke-width="4.500"/></g>
+<g class="stamp-broken"><path d="M203 122a30 30 0 0 0-8 57l9-15-9-12 12-11z" fill="#ffdcef"/><path d="M215 122a30 30 0 0 1-5 60l7-17-9-12 13-13z" fill="#ffdcef"/></g>
+</svg>
