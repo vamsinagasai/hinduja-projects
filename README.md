@@ -12,7 +12,7 @@ My site is [hinduja-kanakala.netlify.app](https://hinduja-kanakala.netlify.app) 
 <td width="50%" valign="top">
 <a href="placeshare"><img src="docs/images/placeshare-plan.png" alt="PlaceShare: a drawn floor plan with free and taken desks"></a>
 <h3><a href="placeshare">PlaceShare</a></h3>
-Book a desk from a drawn floor plan. The database itself refuses a double booking, even when six people press the button together.
+<a href="https://hinduja-kanakala.netlify.app/placeshare/">Try it</a>. Book a desk from a drawn floor plan. The database itself refuses a double booking, even when six people press the button together.
 <br><br><b>PHP, SQL, JavaScript, HTML, CSS</b>
 </td>
 <td width="50%" valign="top">
@@ -26,13 +26,13 @@ Run volunteer drives: shifts, fair waiting lists, live check-in and certificates
 <td valign="top">
 <a href="doodle-kit"><img src="docs/images/doodle-kit-parts.png" alt="Doodle Kit: live components on coloured cards"></a>
 <h3><a href="doodle-kit">Doodle Kit</a></h3>
-Nine accessible web components with no dependencies. Try the page with your mouse unplugged.
+<a href="https://hinduja-kanakala.netlify.app/doodle-kit/">Try it</a>. Nine accessible web components with no dependencies. Try the page with your mouse unplugged.
 <br><br><b>JavaScript, web components, accessibility</b>
 </td>
 <td valign="top">
 <a href="evidence-kit"><img src="docs/images/evidence-kit-report.png" alt="Evidence Kit: a sealed snapshot report with a smiling folder"></a>
 <h3><a href="evidence-kit">Evidence Kit</a></h3>
-Take a snapshot of your own computer, seal it, and see exactly which file was touched later.
+<a href="https://hinduja-kanakala.netlify.app/evidence-kit/">See a sample report</a>. Take a snapshot of your own computer, seal it, and see exactly which file was touched later.
 <br><br><b>Python, security</b>
 </td>
 </tr>
@@ -40,13 +40,13 @@ Take a snapshot of your own computer, seal it, and see exactly which file was to
 <td valign="top">
 <a href="knee-xray"><img src="docs/images/knee-xray-app.png" alt="Knee X-ray: a drawn knee with a heatmap and a grade from 0 to 4"></a>
 <h3><a href="knee-xray">Knee X-ray</a></h3>
-Two networks grade a knee from 0 to 4 and show where they looked. A demo trained on drawn pictures.
+<a href="https://hinduja-kanakala.netlify.app/knee-xray/">Try it</a>. Two networks grade a knee from 0 to 4 and show where they looked. A demo trained on drawn pictures.
 <br><br><b>Python, PyTorch, FastAPI, JavaScript</b>
 </td>
 <td valign="top">
 <a href="chest-xray"><img src="docs/images/chest-xray-app.png" alt="Chest X-ray: drawn lungs with a heatmap over a hazy patch"></a>
 <h3><a href="chest-xray">Chest X-ray</a></h3>
-A small network, written layer by layer, that looks for hazy patches in lungs. A demo trained on drawn pictures.
+<a href="https://hinduja-kanakala.netlify.app/chest-xray/">Try it</a>. A small network, written layer by layer, that looks for hazy patches in lungs. A demo trained on drawn pictures.
 <br><br><b>Python, PyTorch, FastAPI, JavaScript</b>
 </td>
 </tr>

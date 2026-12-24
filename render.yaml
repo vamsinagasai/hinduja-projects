@@ -1,0 +1,9 @@
+# Puts Seva Desk online on Render's free plan. The other projects run in the visitor's browser.
+services:
+  - type: web
+    name: seva-desk
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: seva-desk
+    healthCheckPath: /login

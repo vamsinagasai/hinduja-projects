@@ -1,0 +1,13 @@
+{
+  "name": "browser-versions",
+  "private": true,
+  "type": "module",
+  "description": "Builds PlaceShare and the X-ray apps so they run in a web page, with no server.",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "@php-wasm/universal": "3.1.72",
+    "@php-wasm/web-8-4": "3.1.72",
+    "onnxruntime-web": "1.31.1"
+  },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

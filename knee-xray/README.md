@@ -2,6 +2,8 @@
 
 Two neural networks grade the wear in a knee X-ray from 0 to 4 and show where they looked.
 
+**[Open the knee app in your browser](https://hinduja-kanakala.netlify.app/knee-xray/)**, nothing to install. [How that works](../browser).
+
 ![The app grading a drawn knee X-ray](../docs/images/knee-xray-app.png)
 
 > **Demo model, not for medical use.** It was trained only on pictures drawn by a computer. Its answers on real X-rays are meaningless until it is retrained on real data.

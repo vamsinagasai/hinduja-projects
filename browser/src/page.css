@@ -1,0 +1,5 @@
+.runs-here{background:#fff;border-bottom:var(--line);padding:10px 0;font-size:.9375rem}
+.runs-here .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding-block:0}
+.runs-here p{margin:0}
+.runs-here span{display:flex;flex-wrap:wrap;gap:4px 16px}
+.runs-here button,.runs-here a{font:inherit;color:inherit;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}

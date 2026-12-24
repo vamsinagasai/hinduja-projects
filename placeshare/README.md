@@ -2,6 +2,8 @@
 
 A small web app for booking a desk in a shared space, by the hour, from a drawn floor plan.
 
+**[Open PlaceShare in your browser](https://hinduja-kanakala.netlify.app/placeshare/)**, nothing to install. [How that works](../browser).
+
 ![The floor plan of Banyan House with free desks, taken desks and one desk that is yours](../docs/images/placeshare-plan.png)
 
 ## What you can do

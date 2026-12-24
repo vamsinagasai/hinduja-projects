@@ -2,6 +2,8 @@
 
 A small neural network, written from scratch, sorts chest X-rays into clear lungs or COVID-like hazy patches.
 
+**[Open the chest app in your browser](https://hinduja-kanakala.netlify.app/chest-xray/)**, nothing to install. [How that works](../browser).
+
 ![The app finding patches in a drawn chest X-ray](../docs/images/chest-xray-app.png)
 
 > **Demo model, not for medical use.** It was trained only on pictures drawn by a computer. Its answers on real X-rays are meaningless until it is retrained on real data. It cannot tell you if someone has COVID-19.
