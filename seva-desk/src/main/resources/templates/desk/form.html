@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(${form.version > 0} ? 'Edit drive' : 'New drive', ~{::header}, ~{::main})}">
+<body>
+<header class="intro">
+  <div>
+    <a class="back" th:href="@{/desk}">Your desk</a>
+    <h1 th:text="${form.version > 0} ? 'Edit drive' : 'New drive'">Drive</h1>
+  </div>
+</header>
+<main id="content" class="wrap" tabindex="-1">
+  <form class="stack narrow" method="post" th:object="${form}" id="drive-form" novalidate>
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+    <input type="hidden" name="version" th:value="*{version}">
+    <div class="notice bad" role="alert" tabindex="-1" data-notice th:if="${#fields.hasAnyErrors()}">
+      <p th:if="${#fields.hasGlobalErrors()}" th:each="problem : ${#fields.globalErrors()}" th:text="${problem}">Problem</p>
+      <p th:unless="${#fields.hasGlobalErrors()}">Some details need a fix. They are marked below.</p>
+    </div>
+
+    <div class="card pad stack">
+      <div class="field"><label for="title">Name</label>
+        <input th:field="*{title}" maxlength="80" required
+               th:aria-invalid="${#fields.hasErrors('title')}" th:aria-describedby="${#fields.hasErrors('title')} ? 'title-problem'">
+        <p class="problem" id="title-problem" th:errors="*{title}"></p></div>
+      <fieldset class="field">
+        <legend>Kind</legend>
+        <div class="choices">
+          <label th:each="option : ${kinds}">
+            <input type="radio" name="kind" th:value="${option.name()}" th:checked="${option == form.kind}">
+            <img th:src="@{${option.art}}" alt="" width="96" height="66"><span th:text="${option.label}">Kind</span>
+          </label>
+        </div>
+        <p class="problem" th:errors="*{kind}"></p>
+      </fieldset>
+      <div class="field"><label for="place">Place</label>
+        <input th:field="*{place}" maxlength="120" required
+               th:aria-invalid="${#fields.hasErrors('place')}" th:aria-describedby="${#fields.hasErrors('place')} ? 'place-problem'">
+        <p class="problem" id="place-problem" th:errors="*{place}"></p></div>
+      <div class="field"><label for="summary">What volunteers will do</label>
+        <textarea th:field="*{summary}" maxlength="600" rows="4" required
+                  th:aria-invalid="${#fields.hasErrors('summary')}" th:aria-describedby="${#fields.hasErrors('summary')} ? 'summary-problem'"></textarea>
+        <p class="problem" id="summary-problem" th:errors="*{summary}"></p></div>
+    </div>
+
+    <h2>Shifts</h2>
+    <p class="problem" th:errors="*{shifts}"></p>
+    <div id="rows" class="stack">
+      <fieldset class="card pad shift-row" th:each="row, at : *{shifts}" th:with="i=${at.index}">
+        <legend th:text="${'Shift ' + at.count}">Shift</legend>
+        <input type="hidden" data-name="id" th:name="|shifts[${i}].id|" th:value="${row.id}">
+        <div class="field wide"><label th:for="|shifts${i}.task|">Task</label>
+          <input data-name="task" th:field="*{shifts[__${i}__].task}" maxlength="80" required
+                 th:aria-invalid="${#fields.hasErrors('shifts[' + i + '].task')}" th:aria-describedby="${#fields.hasErrors('shifts[' + i + '].task')} ? |shifts${i}.task-problem|">
+          <p class="problem" th:id="|shifts${i}.task-problem|" th:errors="*{shifts[__${i}__].task}"></p></div>
+        <div class="field"><label th:for="|shifts${i}.day|">Date</label>
+          <input data-name="day" type="date" th:field="*{shifts[__${i}__].day}" required
+                 th:aria-invalid="${#fields.hasErrors('shifts[' + i + '].day')}" th:aria-describedby="${#fields.hasErrors('shifts[' + i + '].day')} ? |shifts${i}.day-problem|">
+          <p class="problem" th:id="|shifts${i}.day-problem|" th:errors="*{shifts[__${i}__].day}"></p></div>
+        <div class="field"><label th:for="|shifts${i}.from|">From</label>
+          <input data-name="from" type="time" th:field="*{shifts[__${i}__].from}" required
+                 th:aria-invalid="${#fields.hasErrors('shifts[' + i + '].from')}" th:aria-describedby="${#fields.hasErrors('shifts[' + i + '].from')} ? |shifts${i}.from-problem|">
+          <p class="problem" th:id="|shifts${i}.from-problem|" th:errors="*{shifts[__${i}__].from}"></p></div>
+        <div class="field"><label th:for="|shifts${i}.to|">To</label>
+          <input data-name="to" type="time" th:field="*{shifts[__${i}__].to}" required
+                 th:aria-invalid="${#fields.hasErrors('shifts[' + i + '].to')}" th:aria-describedby="${#fields.hasErrors('shifts[' + i + '].to')} ? |shifts${i}.to-problem|">
+          <p class="problem" th:id="|shifts${i}.to-problem|" th:errors="*{shifts[__${i}__].to}"></p></div>
+        <div class="field"><label th:for="|shifts${i}.capacity|">Places</label>
+          <input data-name="capacity" type="number" min="1" max="200" th:field="*{shifts[__${i}__].capacity}" required
+                 th:aria-invalid="${#fields.hasErrors('shifts[' + i + '].capacity')}" th:aria-describedby="${#fields.hasErrors('shifts[' + i + '].capacity')} ? |shifts${i}.capacity-problem|">
+          <p class="problem" th:id="|shifts${i}.capacity-problem|" th:errors="*{shifts[__${i}__].capacity}"></p></div>
+        <button type="button" class="quiet" data-remove>Remove<span class="visually-hidden"> this shift</span></button>
+      </fieldset>
+    </div>
+    <p class="visually-hidden" role="status" id="row-news"></p>
+    <div class="row between">
+      <button type="button" class="btn" id="add-shift">Add another shift</button>
+      <button class="btn dark">Save drive</button>
+    </div>
+  </form>
+  <script type="module" th:src="@{/js/drive-form.js}"></script>
+</main>
+</body>
+</html>

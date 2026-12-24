@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Volunteer drives', ~{::header}, ~{::main})}">
+<body>
+<header class="intro big">
+  <div>
+    <h1>Give a morning, meet good people</h1>
+    <p>Pick a drive, join a shift and turn up. Your hours are counted for you.</p>
+  </div>
+  <div class="lappy" data-mascot="joy"></div>
+</header>
+<main id="content" class="wrap" tabindex="-1">
+  <div class="row between">
+    <h2>Drives you can join</h2>
+    <nav class="kinds" aria-label="Kind of drive">
+      <a th:href="@{/}" th:aria-current="${chosen == null} ? 'true'">All</a>
+      <a th:each="kind : ${kinds}" th:href="@{/(kind=${kind.name()})}" th:text="${kind.label}"
+         th:aria-current="${kind == chosen} ? 'true'">Kind</a>
+    </nav>
+  </div>
+  <ul class="drives" th:unless="${drives.isEmpty()}">
+    <li class="card drive" th:each="drive : ${drives}">
+      <img th:src="@{${drive.kind.art}}" alt="" width="640" height="440">
+      <div>
+        <p class="tags">
+          <span th:text="${drive.kind.label}">Kind</span>
+          <span class="sun" th:if="${drive.today}">On today</span>
+        </p>
+        <h3><a th:href="@{/drives/{id}(id=${drive.id})}" th:text="${drive.title}">Title</a></h3>
+        <p th:text="${drive.when}">Day</p>
+        <p class="soft" th:text="${drive.place}">Place</p>
+        <p class="places" th:if="${drive.joinable and drive.free > 0}"
+           th:text="${drive.free == 1 ? '1 place left' : drive.free + ' places left'}">Places</p>
+        <p class="places" th:if="${drive.joinable and drive.free == 0}">Full, the waiting list is open</p>
+        <p class="places" th:unless="${drive.joinable}">Already started</p>
+      </div>
+    </li>
+  </ul>
+  <div class="card empty" th:if="${drives.isEmpty()}">
+    <div class="lappy" data-mascot="sleep"></div>
+    <h3>Nothing here yet</h3>
+    <p th:if="${chosen}">There is no drive of this kind coming up. <a th:href="@{/}">See all drives</a></p>
+    <p th:unless="${chosen}">New drives show up here as soon as a coordinator adds them.</p>
+  </div>
+</main>
+</body>
+</html>

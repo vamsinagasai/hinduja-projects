@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(${drive.title}, ~{::header}, ~{::main})}">
+<body>
+<header class="intro">
+  <div>
+    <a class="back" th:href="@{/desk}">Your desk</a>
+    <h1 th:text="${drive.title}">Title</h1>
+    <p><span th:text="${drive.when}">Day</span><br><span th:text="${drive.place}">Place</span></p>
+    <div class="row">
+      <a class="btn" th:unless="${drive.done}" th:href="@{/desk/drives/{id}/edit(id=${drive.id})}">Edit drive</a>
+      <a class="btn" th:href="@{/desk/drives/{id}/attendance.csv(id=${drive.id})}">Download CSV</a>
+    </div>
+  </div>
+</header>
+<main id="content" class="wrap" tabindex="-1">
+  <div class="live" id="attendance" th:data-url="@{/api/drives/{id}(id=${drive.id})}">
+    <div class="side">
+      <form class="card pad stack" id="check-in" th:unless="${drive.done}">
+        <div class="lappy" data-mascot="happy"></div>
+        <div class="field"><label for="code">Check-in code</label>
+          <input id="code" class="code" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                 maxlength="12" placeholder="ABC 234" aria-describedby="answer"></div>
+        <button class="btn dark">Check in</button>
+        <p id="answer" role="status">Volunteers find their code under my shifts.</p>
+      </form>
+      <div class="card pad stack" th:if="${drive.done}">
+        <div class="lappy" data-mascot="love"></div>
+        <h2>All done</h2>
+        <p>This drive is closed and hours are credited.</p>
+      </div>
+      <form class="card pad stack" th:unless="${drive.done}" th:action="@{/desk/drives/{id}/done(id=${drive.id})}" method="post">
+        <h2>Close the drive</h2>
+        <p>Everyone who is checked in gets the hours of their shift. You cannot undo this.</p>
+        <button class="btn" id="close" disabled>Close and credit hours</button>
+        <p class="soft" id="close-wait">You can do this once the last shift has ended.</p>
+      </form>
+    </div>
+    <section aria-labelledby="who">
+      <div class="row between">
+        <h2 id="who">Who is here</h2>
+        <p id="count" class="badge mint" hidden></p>
+      </div>
+      <p id="trouble" class="notice bad" role="alert" hidden></p>
+      <div id="lists"><p class="soft">Loading the list.</p></div>
+      <noscript><p class="notice bad">This page needs JavaScript to show the live list. The CSV download works without it.</p></noscript>
+    </section>
+  </div>
+  <script type="module" th:src="@{/js/attendance.js}"></script>
+</main>
+</body>
+</html>

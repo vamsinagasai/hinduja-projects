@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Sign in', ~{::header}, ~{::main})}">
+<body>
+<header class="intro">
+  <div><h1>Sign in</h1></div>
+  <div class="lappy" th:attr="data-mascot=${failed ? 'sad' : 'wink'}"></div>
+</header>
+<main id="content" class="wrap" tabindex="-1">
+  <div class="two">
+    <form class="card pad stack" th:action="@{/login}" method="post">
+      <p class="notice bad" role="alert" th:if="${failed}">That email and password do not match. Please try again.</p>
+      <input type="hidden" name="drive" th:if="${drive != null}" th:value="${drive}">
+      <div class="field"><label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn dark">Sign in</button>
+    </form>
+    <section class="card pad stack demo" th:if="${demo}">
+      <h2>Just looking around?</h2>
+      <p>Use a made-up person. Nothing you do here reaches anyone.</p>
+      <form th:action="@{/login}" method="post">
+        <input type="hidden" name="email" value="asha@example.com">
+        <input type="hidden" name="password" th:value="${demoPassword}">
+        <input type="hidden" name="drive" th:if="${drive != null}" th:value="${drive}">
+        <button class="btn">Continue as Asha, a volunteer</button>
+      </form>
+      <form th:action="@{/login}" method="post">
+        <input type="hidden" name="email" value="leela@example.com">
+        <input type="hidden" name="password" th:value="${demoPassword}">
+        <button class="btn">Continue as Leela, a coordinator</button>
+      </form>
+    </section>
+  </div>
+</main>
+</body>
+</html>

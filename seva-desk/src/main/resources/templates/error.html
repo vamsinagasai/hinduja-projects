@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Something is not right', ~{::header}, ~{::main})}">
+<body>
+<header class="intro">
+  <div th:switch="${status}">
+    <th:block th:case="403"><h1>You cannot open this</h1>
+      <p>It may be for another role, or your page was open too long. Go back, reload and try once more.</p></th:block>
+    <th:block th:case="404"><h1>We could not find that</h1><p>It may have been removed, or the link has a typing mistake.</p></th:block>
+    <th:block th:case="*"><h1>That did not work</h1><p>Please go back and try again.</p></th:block>
+    <a class="btn dark" th:href="@{/}">Go to the drives</a>
+  </div>
+  <div class="lappy" data-mascot="sad"></div>
+</header>
+<main id="content" class="wrap" tabindex="-1"></main>
+</body>
+</html>

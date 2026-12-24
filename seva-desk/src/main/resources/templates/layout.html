@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="page(title, intro, content)">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="csrf" th:content="${_csrf?.token}">
+  <title th:text="${title} + ', Seva Desk'">Seva Desk</title>
+  <link rel="icon" type="image/svg+xml" th:href="@{/brand/logo.svg}">
+  <link rel="stylesheet" th:href="@{/brand/brand.css}">
+  <link rel="stylesheet" th:href="@{/css/seva.css}">
+  <script type="module" th:src="@{/js/page.js}"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the page</a>
+<div class="hero">
+  <div class="wrap">
+    <nav class="bar" aria-label="Main">
+      <a class="logo" th:href="@{/}" data-logo><span>Seva Desk</span></a>
+      <div class="end">
+        <a th:href="@{/}" sec:authorize="!hasRole('COORDINATOR')">Drives</a>
+        <a th:href="@{/me}" sec:authorize="hasRole('VOLUNTEER')">My shifts</a>
+        <a th:href="@{/desk}" sec:authorize="hasRole('COORDINATOR')">Desk</a>
+        <a class="pill" th:href="@{/login}" sec:authorize="!isAuthenticated()">Sign in</a>
+        <button class="pill" form="sign-out" sec:authorize="isAuthenticated()">Sign out</button>
+      </div>
+    </nav>
+    <form id="sign-out" th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()"></form>
+    <header th:replace="${intro}">Title</header>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 34c150-34 300-34 450-8s300 34 450 6 225-22 300-8v36H0z"/></svg>
+</div>
+<div class="wrap" th:if="${notice}">
+  <p class="notice" th:classappend="${notice.good} ? 'good' : 'bad'" role="status" tabindex="-1" data-notice
+     th:text="${notice.text}">Message</p>
+</div>
+<main th:replace="${content}">Page</main>
+<footer class="wrap foot">
+  <p>Seva Desk is a practice project. It is not run by, or connected to, any college or scheme.</p>
+  <a th:href="@{/check}">Check a certificate</a>
+</footer>
+</body>
+</html>

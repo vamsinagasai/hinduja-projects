@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('My shifts', ~{::header}, ~{::main})}">
+<body>
+<header class="intro">
+  <div>
+    <h1 th:text="${'Hello ' + name}">Hello</h1>
+    <th:block th:if="${minutes > 0}">
+      <p>You have given <b th:text="${hoursDone}">hours</b> so far. Thank you.</p>
+      <form th:action="@{/me/certificates}" method="post"><button class="btn">Get my certificate</button></form>
+    </th:block>
+    <p th:unless="${minutes > 0}">Your hours show up here after your first drive is closed.</p>
+  </div>
+  <div class="lappy" th:attr="data-mascot=${minutes > 0 ? 'love' : 'happy'}"></div>
+</header>
+<main id="content" class="wrap" tabindex="-1">
+  <h2>Coming up</h2>
+  <ul class="tickets" th:unless="${coming.isEmpty()}">
+    <li class="card ticket" th:each="shift : ${coming}">
+      <div class="what">
+        <h3 th:text="${shift.task}">Task</h3>
+        <p th:text="${shift.day + ', ' + shift.hours}">When</p>
+        <p class="soft"><a th:href="@{/drives/{id}(id=${shift.driveId})}" th:text="${shift.drive}">Drive</a><br>
+          <span th:text="${shift.place}">Place</span></p>
+        <p class="note" th:if="${shift.movedUp and !shift.standing.checkedIn}">A place came free, so you moved up from the waiting list.</p>
+        <details th:unless="${shift.started}">
+          <summary th:text="${shift.standing.confirmed} ? 'Leave this shift' : 'Leave the waiting list'">Leave</summary>
+          <form th:action="@{/shifts/{id}/leave(id=${shift.shiftId})}" method="post">
+            <p>Your place goes to the next person. If you join again you start at the end of the line.</p>
+            <button class="btn">Yes, leave</button>
+          </form>
+        </details>
+      </div>
+      <div class="stub in" th:if="${shift.standing.checkedIn}"><b>You are here</b><span>Checked in, have a good shift</span></div>
+      <div class="stub" th:if="${shift.standing.confirmed and !shift.standing.checkedIn}">
+        <span>Check-in code</span>
+        <b class="code" th:text="${#strings.substring(shift.code, 0, 3) + ' ' + #strings.substring(shift.code, 3)}">ABC 234</b>
+        <span>Show this at the desk</span>
+      </div>
+      <div class="stub wait" th:unless="${shift.standing.confirmed}">
+        <span>Waiting list</span><b th:text="${'Number ' + shift.standing.line}">Number 1</b>
+        <span>You move up on your own</span>
+      </div>
+    </li>
+  </ul>
+  <div class="card empty" th:if="${coming.isEmpty()}">
+    <div class="lappy" data-mascot="sleep"></div>
+    <h3>No shifts coming up</h3>
+    <a class="btn dark" th:href="@{/}">Find a drive</a>
+  </div>
+  <th:block th:unless="${past.isEmpty()}">
+    <h2>Done</h2>
+    <ul class="card lines">
+      <li th:each="shift : ${past}">
+        <div><b th:text="${shift.drive}">Drive</b><br><span class="soft" th:text="${shift.task + ', ' + shift.day}">Task</span></div>
+        <span class="badge" th:classappend="${shift.creditedMinutes > 0} ? 'mint'" th:text="${shift.outcome}">Hours</span>
+      </li>
+    </ul>
+  </th:block>
+</main>
+</body>
+</html>

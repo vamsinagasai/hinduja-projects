@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Certificate of hours', ~{::header}, ~{::main})}">
+<body>
+<header class="intro">
+  <div>
+    <a class="back" th:href="@{/me}">My shifts</a>
+    <h1>Your certificate</h1>
+    <p>Print it, or save it as a PDF from the print window.</p>
+    <button class="btn dark" type="button" data-print>Print</button>
+  </div>
+</header>
+<main id="content" class="wrap" tabindex="-1">
+  <article class="certificate" th:object="${certificate}">
+    <div class="lappy" data-mascot="love"></div>
+    <h2>Certificate of volunteer hours</h2>
+    <p>This is to say that</p>
+    <p class="who" th:text="*{name}">Name</p>
+    <p>gave <b th:text="*{hours}">hours</b> of volunteer time over
+      <b th:text="*{shifts} == 1 ? '1 shift' : *{shifts} + ' shifts'">shifts</b>.</p>
+    <dl>
+      <div><dt>Issued on</dt><dd th:text="*{issued}">Day</dd></div>
+      <div><dt>Certificate code</dt><dd class="code" th:text="*{code}">Code</dd></div>
+      <div><dt>Check it at</dt><dd th:text="${checkUrl}">Address</dd></div>
+    </dl>
+  </article>
+</main>
+</body>
+</html>

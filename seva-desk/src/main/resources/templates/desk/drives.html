@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Desk', ~{::header}, ~{::main})}">
+<body>
+<header class="intro">
+  <div>
+    <h1>Your desk</h1>
+    <p>Open a drive to check people in, or start a new one.</p>
+    <a class="btn dark" th:href="@{/desk/drives/new}">New drive</a>
+  </div>
+  <div class="lappy" data-mascot="code"></div>
+</header>
+<main id="content" class="wrap" tabindex="-1">
+  <h2>Open drives</h2>
+  <ul class="card lines" th:unless="${open.isEmpty()}">
+    <li th:each="drive : ${open}">
+      <img th:src="@{${drive.kind.art}}" alt="" width="96" height="66">
+      <div class="grow">
+        <h3><a th:href="@{/desk/drives/{id}(id=${drive.id})}" th:text="${drive.title}">Title</a></h3>
+        <p class="soft" th:text="${drive.when}">Day</p>
+      </div>
+      <p th:text="${drive.confirmed + ' joined' + (drive.waiting > 0 ? ', ' + drive.waiting + ' waiting' : '')}">Counts</p>
+      <span class="badge sun" th:if="${drive.today and !drive.over}">On today</span>
+      <span class="badge pink" th:if="${drive.over}">Ready to close</span>
+    </li>
+  </ul>
+  <div class="card empty" th:if="${open.isEmpty()}">
+    <div class="lappy" data-mascot="sleep"></div>
+    <h3>No open drives</h3>
+    <p>Make one and volunteers can join straight away.</p>
+  </div>
+  <th:block th:unless="${closed.isEmpty()}">
+    <h2>Closed</h2>
+    <ul class="card lines">
+      <li th:each="drive : ${closed}">
+        <img th:src="@{${drive.kind.art}}" alt="" width="96" height="66">
+        <div class="grow">
+          <h3><a th:href="@{/desk/drives/{id}(id=${drive.id})}" th:text="${drive.title}">Title</a></h3>
+          <p class="soft" th:text="${drive.when}">Day</p>
+        </div>
+        <p th:text="${drive.confirmed + ' joined'}">Counts</p>
+      </li>
+    </ul>
+  </th:block>
+</main>
+</body>
+</html>

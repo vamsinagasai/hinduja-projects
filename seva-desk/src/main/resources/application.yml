@@ -1,0 +1,28 @@
+server:
+  address: 127.0.0.1
+  port: 8805
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+
+spring:
+  datasource:
+    # Waiting for a row lock is normal when a shift opens, so allow ten seconds for it.
+    url: jdbc:h2:file:./data/seva-desk;LOCK_TIMEOUT=10000
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  mvc:
+    problemdetails:
+      enabled: true
+
+seva:
+  # Fills an empty database with made-up people and drives, and shows their sign-ins on the login page.
+  demo-data: true

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: page(${drive.title}, ~{::header}, ~{::main})}">
+<body>
+<header class="intro">
+  <div>
+    <a class="back" th:href="@{/}">All drives</a>
+    <h1 th:text="${drive.title}">Title</h1>
+    <p><span th:text="${drive.when}">Day</span><br><span th:text="${drive.place}">Place</span></p>
+  </div>
+</header>
+<main id="content" class="wrap" tabindex="-1">
+  <div class="about">
+    <img class="card" th:src="@{${drive.kind.art}}" alt="" width="640" height="440">
+    <div>
+      <h2>What you will do</h2>
+      <p class="keep-lines" th:text="${drive.summary}">Summary</p>
+      <p class="note" th:if="${drive.done}">This drive is over. Hours have been given to everyone who came.</p>
+    </div>
+  </div>
+  <h2 id="shifts">Shifts</h2>
+  <ul class="shifts">
+    <li class="card shift" th:each="shift : ${drive.shifts}" th:classappend="${shift.mine != null} ? 'mine'">
+      <div>
+        <h3 th:text="${shift.task}">Task</h3>
+        <p th:text="${shift.day + ', ' + shift.hours}">When</p>
+        <div class="seats" aria-hidden="true" th:if="${shift.capacity <= 12}">
+          <i th:each="n : ${#numbers.sequence(1, shift.capacity)}" th:class="${n <= shift.confirmed} ? 'taken'"></i>
+        </div>
+        <p class="soft">
+          <span th:text="${shift.confirmed + ' of ' + shift.capacity + (shift.capacity == 1 ? ' place taken' : ' places taken')}">Count</span><span
+              th:if="${shift.waiting > 0}" th:text="${', ' + shift.waiting + ' waiting'}">Waiting</span>
+        </p>
+      </div>
+      <div class="action">
+        <th:block th:if="${shift.mine != null}">
+          <p class="badge mint" th:if="${shift.mine.confirmed}">You have a place</p>
+          <p class="badge" th:unless="${shift.mine.confirmed}"
+             th:text="${'You are number ' + shift.mine.line + ' in line'}">In line</p>
+          <a th:href="@{/me}">See my shifts</a>
+        </th:block>
+        <p class="soft" th:if="${shift.mine == null and shift.started}">Closed for joining</p>
+        <th:block th:if="${shift.mine == null and !shift.started}">
+          <form sec:authorize="hasRole('VOLUNTEER')" th:action="@{/shifts/{id}/join(id=${shift.id})}" method="post">
+            <input type="hidden" name="drive" th:value="${drive.id}">
+            <button class="btn" th:classappend="${shift.free > 0} ? 'dark'" th:aria-describedby="${'t' + shift.id}"
+                    th:text="${shift.free > 0} ? 'Join this shift' : 'Join the waiting list'">Join</button>
+            <span class="visually-hidden" th:id="${'t' + shift.id}" th:text="${shift.task + ', ' + shift.hours}"></span>
+          </form>
+          <a class="btn" sec:authorize="!isAuthenticated()" th:href="@{/login(drive=${drive.id})}">Sign in to join</a>
+        </th:block>
+      </div>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Check a certificate', ~{::header}, ~{::main})}">
+<body>
+<header class="intro">
+  <div>
+    <h1>Check a certificate</h1>
+    <p>Type the code printed on it to see if it is real.</p>
+  </div>
+  <div class="lappy" th:attr="data-mascot=${!asked ? 'think' : (found != null ? 'joy' : 'sad')}"></div>
+</header>
+<main id="content" class="wrap" tabindex="-1">
+  <div class="narrow">
+    <form class="card pad stack" th:action="@{/check}" method="get">
+      <div class="field"><label for="code">Certificate code</label>
+        <input id="code" name="code" class="code" autocomplete="off" autocapitalize="characters" spellcheck="false"
+               maxlength="20" placeholder="ABCDE-23456" required th:value="${code}"></div>
+      <button class="btn dark">Check</button>
+    </form>
+    <section class="card pad found" role="status" th:if="${found != null}">
+      <h2>This certificate is real</h2>
+      <dl>
+        <div><dt>Name</dt><dd th:text="${found.name}">Name</dd></div>
+        <div><dt>Volunteer time</dt><dd th:text="${found.hours + ' over ' + found.shifts + (found.shifts == 1 ? ' shift' : ' shifts')}">Hours</dd></div>
+        <div><dt>Issued on</dt><dd th:text="${found.issued}">Day</dd></div>
+      </dl>
+    </section>
+    <section class="card pad missing" role="status" th:if="${asked and found == null}">
+      <h2>We do not know this code</h2>
+      <p>Check each letter again. The codes never use the letters I, L and O or the digits 0 and 1.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

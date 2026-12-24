@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:seva-${random.uuid};LOCK_TIMEOUT=10000;DB_CLOSE_DELAY=-1
+    hikari:
+      # Enough connections for every thread in the concurrency tests to be in the database at once.
+      maximum-pool-size: 50
+
+seva:
+  demo-data: false
